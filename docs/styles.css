@@ -286,6 +286,10 @@ p { margin-bottom: 1em; text-wrap: pretty; }
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
+/* The name in Devanagari: under the wordmark, and in the sentence that explains it. */
+.deva { font-family: "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", sans-serif; font-weight: 400; letter-spacing: 0; color: var(--accent-text); }
+.hero-title .deva { display: block; margin-top: 8px; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.25; }
+.hero-title .deva + .category { margin-top: 14px; }
 .lead { max-width: 34ch; margin-bottom: 24px; font-size: 20px; line-height: 1.5; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 4px 0 20px; }
 .hint { max-width: 40ch; color: var(--muted); font: 14px/1.5 var(--mono); }
@@ -573,6 +577,7 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 @media (max-width: 520px) {
   .wordmark { font-size: clamp(56px, 18vw, 76px); }
   .category { font-size: 30px; }
+  .hero-title .deva { font-size: clamp(24px, 7.5vw, 32px); }
   .lead { font-size: 18px; }
   .actions { align-items: stretch; flex-direction: column; }
   .actions .button, .actions .textlink { width: 100%; }
