@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="en">
+<!-- Before the release this page shows only the hero and a countdown. The go-live job removes class="prelaunch" once Nirayana 1.1.2 is public. -->
+<html lang="en" class="prelaunch">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nirayana: sidereal positions from JPL DE440</title>
 <meta name="description" content="An open-source sidereal ephemeris for Swift and Python, built on NASA JPL DE440 and checked against published sources. MIT licence.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c12">
+<link rel="canonical" href="https://nirayana.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nirayana.org/">
+<meta property="og:title" content="Nirayana: sidereal positions from JPL DE440">
+<meta property="og:description" content="An open-source sidereal ephemeris for Swift and Python. Within 0.023″ of JPL Horizons. MIT licence.">
+<meta property="og:image" content="https://nirayana.org/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nirayana wordmark beside a sidereal zodiac wheel with the nine grahas">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="Site">
@@ -23,12 +35,20 @@
       <p class="eyebrow">v1.1.2 · MIT · Swift and Python</p>
       <h1>Nirayana</h1>
       <p class="deva" lang="sa">निरयण</p>
-      <p class="lead">Sidereal planetary positions from NASA JPL’s DE440 ephemeris, as a library for Swift and Python.</p>
-      <div class="actions">
+      <p class="lead">Sidereal planetary positions from NASA JPL’s DE440, within 0.023″ of JPL Horizons. A library for Swift and Python.</p>
+      <div class="actions after-launch">
         <a class="button" href="https://github.com/nirayana/nirayana">View on GitHub</a>
         <a class="textlink" href="#install">Install</a>
       </div>
-      <p class="hint">The wheel shows the sky now. Drag the slider to travel from 1900 to 2099.</p>
+      <p class="hint after-launch">The wheel shows the sky now. Drag the slider to travel from 1900 to 2099; the address links to the moment you pick.</p>
+      <div class="prelaunch-only">
+        <p class="opens">Open source on <time datetime="2026-12-25T18:00:00Z">25 December 2026</time></p>
+        <p class="countdown" id="countdown" aria-label="Time until release">
+          <span><b id="cd-d">–</b>days</span><span><b id="cd-h">–</b>hours</span><span><b id="cd-m">–</b>min</span><span><b id="cd-s">–</b>sec</span>
+        </p>
+        <p class="hint">10:00 PT · 18:00 UTC · 23:30 IST. Until then, the wheel shows the sky as it moves.</p>
+      </div>
+      <noscript><p class="hint">The sky wheel needs JavaScript.</p></noscript>
     </div>
 
     <div class="instrument">

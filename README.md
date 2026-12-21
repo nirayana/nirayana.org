@@ -1,18 +1,18 @@
 # nirayana.org
 
-The website for [Nirayana](https://github.com/nirayana/nirayana): a static page with a sky wheel, served from `site/` by GitHub Pages.
+The website for [Nirayana](https://github.com/nirayana/nirayana): a static page with a sky wheel, served from `docs/` by GitHub Pages.
 
 The page loads no third-party resources and has no build step.
 
 ## Data
 
-`site/data/` holds daily sidereal longitudes for 1900–2099. The release library generates them; nothing on the site computes positions itself.
+`docs/data/` holds daily sidereal longitudes for 1900–2099. The release library generates them; nothing on the site computes positions itself.
 
 ```sh
 cd tools/ephemeris-data
 swift build -c release            # uses the published nirayana 1.1.2
 # or: NIRAYANA_PATH=/path/to/nirayana swift build -c release
-.build/release/ephemeris-data /path/to/de440.bsp ../../site/data
+.build/release/ephemeris-data /path/to/de440.bsp ../../docs/data
 ```
 
 There is one file per decade: 8 bodies plus the ayanamsa, stored as little-endian UInt16 values, about 64 KB each. `index.json` describes the layout. `sample.json` holds the full-precision value quoted in the code example.
@@ -20,7 +20,7 @@ There is one file per decade: 8 bodies plus the ayanamsa, stored as little-endia
 ## Preview
 
 ```sh
-python3 -m http.server 4321 --bind 127.0.0.1 --directory site
+python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
 
 MIT licence.

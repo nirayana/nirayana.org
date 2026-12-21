@@ -401,10 +401,55 @@ function frame(now) {
   if (running) requestAnimationFrame(frame);
 }
 
+// ---------- links to a moment: #t=YYYY-MM-DDTHH:MMZ ----------
+const MOMENT = /^#t=(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})Z$/;
+function jdFromHash() {
+  const m = MOMENT.exec(location.hash);
+  if (!m) return null;
+  const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  return Number.isNaN(ms) ? null : ms / 86400000 + 2440587.5;
+}
+function hashFor(jd) {
+  const d = jdToDate(jd);
+  return `#t=${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}Z`;
+}
+let hashTimer = 0;
+function syncHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    if (state.followNow) {
+      if (location.hash.startsWith("#t=")) history.replaceState(null, "", location.pathname + location.search);
+    } else if (location.hash !== hashFor(state.jd)) {
+      history.replaceState(null, "", location.pathname + location.search + hashFor(state.jd));
+    }
+  }, 400);
+}
+
+// ---------- release countdown (shown only before launch) ----------
+const RELEASE_MS = Date.UTC(2026, 11, 25, 18, 0, 0);
+function tickCountdown() {
+  if (!document.documentElement.classList.contains("prelaunch")) return;
+  const box = document.getElementById("countdown");
+  if (!box) return;
+  let s = Math.max(0, Math.floor((RELEASE_MS - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  document.getElementById("cd-d").textContent = String(d);
+  document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m);
+  document.getElementById("cd-s").textContent = pad(s);
+  if (Date.now() >= RELEASE_MS) {
+    box.classList.add("is-due");
+    const opens = document.querySelector(".opens");
+    if (opens) opens.textContent = "Opening now";
+  }
+}
+
 // ---------- controls ----------
 function setTime(jd, fromUser = true) {
   state.jd = Math.max(data.jd0, Math.min(data.jd0 + data.total - 1, jd));
-  if (fromUser) state.followNow = false;
+  if (fromUser) { state.followNow = false; syncHash(); }
   kick();
 }
 function setPlaying(on) {
@@ -412,6 +457,7 @@ function setPlaying(on) {
   ui.play.classList.toggle("is-playing", on);
   ui.play.setAttribute("aria-label", on ? "Pause" : "Play");
   if (on) state.followNow = false;
+  else syncHash();
   kick();
 }
 function setMode(mode, fromUser) {
@@ -429,7 +475,8 @@ function wireControls() {
     state.speed = (state.speed + 1) % SPEEDS.length;
     ui.speed.textContent = SPEEDS[state.speed].label;
   });
-  ui.now.addEventListener("click", () => { setPlaying(false); setTime(nowJD(), false); state.followNow = true; });
+  ui.now.addEventListener("click", () => { setPlaying(false); setTime(nowJD(), false); state.followNow = true; syncHash(); });
+  window.addEventListener("hashchange", () => { const jd = jdFromHash(); if (jd !== null) setTime(jd); });
   ui.sidereal.addEventListener("click", () => setMode("sidereal", true));
   ui.tropical.addEventListener("click", () => setMode("tropical", true));
   ui.when.addEventListener("change", () => {
@@ -480,6 +527,9 @@ function wireControls() {
 }
 
 async function main() {
+  if (new URLSearchParams(location.search).has("card")) document.documentElement.classList.add("card");
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
   for (const id of ["wheel", "readout", "play", "speed", "when", "now", "scrub", "panchang", "ayanamsa"]) {
     ui[id] = document.getElementById(id);
   }
@@ -496,6 +546,8 @@ async function main() {
     console.error(error);
     return;
   }
+  const linked = jdFromHash();
+  if (linked !== null) { state.followNow = false; state.jd = Math.max(data.jd0, Math.min(data.jd0 + data.total - 1, linked)); }
   wireControls();
   prefetch(state.jd);
   kick();
