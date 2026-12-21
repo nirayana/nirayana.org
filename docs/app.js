@@ -212,7 +212,7 @@ function buildWheel() {
     const len = major ? R_OUT - R_RASHI : d % 10 === 0 ? 16 : d % 5 === 0 ? 10 : 5;
     radial(ui.rashi, d, R_OUT, R_OUT - len, major ? "tick major" : "tick");
   }
-  for (let i = 0; i < 12; i++) ringLabel(ui.rashi, RASHI[i], i * 30 + 15, 443, "rashi-label");
+  for (let i = 0; i < 12; i++) ringLabel(ui.rashi, RASHI_EN[i], i * 30 + 15, 443, "rashi-label");
 
   // The March equinox, in the sidereal frame: longitude minus the ayanamsa.
   ui.equinox = el("g", { class: "equinox" }, stat);
@@ -258,7 +258,7 @@ function moonPath(elongation) {
 function buildReadout() {
   for (const graha of GRAHAS) {
     const row = document.createElement("tr");
-    row.innerHTML = `<td>${graha.name}<span class="sub">${graha.sub}</span></td><td class="sign"></td><td class="num deg"></td><td class="nak"></td>`;
+    row.innerHTML = `<td>${graha.name}</td><td class="sign"></td><td class="num deg"></td><td class="nak"></td>`;
     row.addEventListener("mouseenter", () => setHot(graha.id));
     row.addEventListener("mouseleave", () => setHot(null));
     graha.row = row;
@@ -354,14 +354,14 @@ function updateText(s) {
 
   ui.heading.textContent = heading;
   ui.panchang.textContent = panchang;
-  ui.signHead.textContent = tropical ? "Sign (tropical)" : "Rashi";
+  ui.signHead.textContent = tropical ? "Sign (tropical)" : "Sign (sidereal)";
   ui.ayanamsa.textContent = dms(s.ayanamsa);
   for (const graha of GRAHAS) {
     const sidereal = norm(s.lon[graha.index] + (graha.offset || 0));
     const shown = tropical ? norm(sidereal + s.ayanamsa) : sidereal;
     const sign = Math.floor(shown / 30);
-    graha.cells.sign.textContent = RASHI[sign];
-    graha.cells.sign.title = RASHI_EN[sign];
+    graha.cells.sign.textContent = RASHI_EN[sign];
+    graha.cells.sign.title = RASHI[sign];
     graha.cells.deg.innerHTML = dm(shown % 30) + (graha.retro ? '<span class="retro">℞</span>' : "");
     const n = Math.floor(sidereal / (360 / 27));
     const pada = Math.floor((sidereal % (360 / 27)) / (360 / 108)) + 1;
@@ -473,7 +473,7 @@ function wireControls() {
   ui.play.addEventListener("click", () => setPlaying(!state.playing));
   ui.speed.addEventListener("click", () => {
     state.speed = (state.speed + 1) % SPEEDS.length;
-    ui.speed.textContent = SPEEDS[state.speed].label;
+    ui.speed.textContent = `Change speed: ${SPEEDS[state.speed].label}`;
   });
   ui.now.addEventListener("click", () => { setPlaying(false); setTime(nowJD(), false); state.followNow = true; syncHash(); });
   window.addEventListener("hashchange", () => { const jd = jdFromHash(); if (jd !== null) setTime(jd); });

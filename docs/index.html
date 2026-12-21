@@ -1,44 +1,89 @@
 <!doctype html>
 <!-- Before the release this page shows only the hero and a countdown. The go-live job removes class="prelaunch" once Nirayana 1.1.2 is public. -->
-<html lang="en" class="prelaunch">
+<html lang="en" class="prelaunch" data-type="software" data-radius="sharp" data-buttons="solid">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirayana: sidereal positions from JPL DE440</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nirayana: sidereal ephemeris for Swift and Python</title>
 <meta name="description" content="An open-source sidereal ephemeris for Swift and Python, built on NASA JPL DE440 and checked against published sources. MIT licence.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0c12">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbf8">
 <link rel="canonical" href="https://nirayana.org/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirayana.org/">
-<meta property="og:title" content="Nirayana: sidereal positions from JPL DE440">
-<meta property="og:description" content="An open-source sidereal ephemeris for Swift and Python. Within 0.023″ of JPL Horizons. MIT licence.">
+<meta property="og:title" content="Nirayana: sidereal ephemeris for Swift and Python">
+<meta property="og:description" content="Planetary positions from NASA JPL DE440, within 0.023″ of JPL Horizons. Open source under the MIT licence.">
 <meta property="og:image" content="https://nirayana.org/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Nirayana wordmark beside a sidereal zodiac wheel with the nine grahas">
+<meta property="og:image:alt" content="The Nirayana wordmark beside a live sidereal zodiac wheel">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=2">
-<script src="app.js?v=2" defer></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add("js", "m-enter");
+  document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500);
+  if (new URLSearchParams(location.search).has("card")) window.__momentsManual = true;
+  let saved = null;
+  try { saved = localStorage.getItem("nirayana-theme"); } catch { /* Storage can be unavailable. */ }
+  const theme = saved === "light" || saved === "dark"
+    ? saved
+    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "dark" ? "#0e0e11" : "#fbfbf8";
+  setTimeout(() => root.classList.add("m-enter-done"), 700);
+})();
+</script>
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<script src="theme.js?v=1" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
-<nav class="nav" aria-label="Site">
-  <a href="#validation">Validation</a>
-  <a href="#install">Install</a>
-  <a href="https://github.com/nirayana/nirayana">GitHub</a>
-</nav>
+<!-- software · split hero · paper/topglow · footer-dark · close-word · space · solid · stack · letters-assemble -->
+<header class="nav">
+  <nav class="nav-inner wrap" aria-label="Site">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="brand" href="#top" aria-label="Nirayana home">
+      <span class="mark" data-mark="stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Nirayana</span>
+    </a>
+    <div class="nav-links">
+      <a href="#validation">Validation</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/nirayana/nirayana">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6L5 5M15 15l1.4 1.4M16.4 3.6L15 5M5 15l-1.4 1.4"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.2A7 7 0 0 1 7.8 3.2a7 7 0 1 0 9 9Z"/></svg>
+        <span class="theme-label">Dark</span>
+      </button>
+      <a class="button nav-cta after-launch" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
+    </div>
+  </nav>
+</header>
 
-<main>
+<main id="top">
   <section class="story" aria-label="Nirayana and the sky wheel">
-    <div class="step hero" data-step="hero">
+    <div class="wrap">
+    <div class="story-main">
+    <div class="step hero" data-step="hero" data-enter aria-labelledby="hero-title">
       <p class="eyebrow">v1.1.2 · MIT · Swift and Python</p>
-      <h1>Nirayana</h1>
-      <p class="deva" lang="sa">निरयण</p>
-      <p class="lead">Sidereal planetary positions from NASA JPL’s DE440, within 0.023″ of JPL Horizons. A library for Swift and Python.</p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="wordmark">Nirayana</span>
+        <span class="category">Sidereal ephemeris for Swift and Python</span>
+      </h1>
+      <p class="lead">Planetary positions from NASA JPL DE440, within 0.023″ of JPL Horizons. Open source under the MIT licence.</p>
       <div class="actions after-launch">
-        <a class="button" href="https://github.com/nirayana/nirayana">View on GitHub</a>
-        <a class="textlink" href="#install">Install</a>
+        <a class="button" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
+        <a class="textlink" href="#install">Install Nirayana</a>
       </div>
       <p class="hint after-launch">The wheel shows the sky now. Drag the slider to travel from 1900 to 2099; the address links to the moment you pick.</p>
       <div class="prelaunch-only">
@@ -51,54 +96,70 @@
       <noscript><p class="hint">The sky wheel needs JavaScript.</p></noscript>
     </div>
 
-    <div class="instrument">
-      <svg id="wheel" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="wheel-title">
-        <title id="wheel-title">Geocentric sidereal positions of the nine grahas on the zodiac and nakshatra rings</title>
-      </svg>
-      <div class="controls">
-        <div class="control-row">
-          <button id="play" class="icon" type="button" aria-label="Play">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg>
-          </button>
-          <button id="speed" class="chip" type="button" aria-label="Playback speed">1 day/s</button>
-          <input id="when" type="datetime-local" step="60" aria-label="Date and time, local">
-          <button id="now" class="chip" type="button">Now</button>
-          <div class="segmented" role="group" aria-label="Zodiac">
-            <button id="mode-sidereal" type="button" aria-pressed="true">Sidereal</button>
-            <button id="mode-tropical" type="button" aria-pressed="false">Tropical</button>
+    <div class="instrument" data-enter-media>
+      <div class="instrument-frame">
+        <div class="instrument-meta"><span><span class="live-dot" aria-hidden="true"></span>Live sky</span><span>DE440 · 1900–2099</span></div>
+        <svg id="wheel" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="wheel-title">
+          <title id="wheel-title">Geocentric sidereal positions of the nine grahas on the zodiac and nakshatra rings</title>
+        </svg>
+        <div class="controls">
+          <div class="control-row">
+            <button id="play" class="icon" type="button" aria-label="Play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg>
+            </button>
+            <button id="speed" class="chip" type="button" aria-label="Change playback speed">Change speed: 1 day/s</button>
+            <div class="field">
+              <label for="when">Date and time</label>
+              <input id="when" type="datetime-local" step="60">
+            </div>
+            <button id="now" class="chip" type="button">Reset to now</button>
+            <div class="segmented" role="group" aria-label="Zodiac">
+              <button id="mode-sidereal" type="button" aria-pressed="true">Sidereal</button>
+              <button id="mode-tropical" type="button" aria-pressed="false">Tropical</button>
+            </div>
           </div>
+          <div class="range-field">
+            <label for="scrub">Timeline, 1900 to 2099</label>
+            <input id="scrub" type="range" step="1">
+          </div>
+          <div class="scale" aria-hidden="true"><span>1900</span><span>1950</span><span>2000</span><span>2050</span><span>2100</span></div>
         </div>
-        <input id="scrub" type="range" step="1" aria-label="Travel between 1900 and 2099">
-        <div class="scale" aria-hidden="true"><span>1900</span><span>1950</span><span>2000</span><span>2050</span><span>2100</span></div>
       </div>
     </div>
 
-    <div class="step" data-step="positions">
+    <div class="step positions" data-step="positions" aria-labelledby="date-heading">
       <p class="kicker">Positions</p>
       <h2 id="date-heading">Loading the sky…</h2>
       <p class="panchang" id="panchang">&nbsp;</p>
       <table class="readout" aria-describedby="readout-note">
-        <thead><tr><th scope="col">Graha</th><th scope="col" id="sign-head">Rashi</th><th scope="col" class="num">Degree</th><th scope="col">Nakshatra</th></tr></thead>
+        <thead><tr><th scope="col">Body</th><th scope="col" id="sign-head">Sign</th><th scope="col" class="num">Degree</th><th scope="col">Nakshatra</th></tr></thead>
         <tbody id="readout"></tbody>
       </table>
       <p class="note" id="readout-note">Geocentric, Lahiri ayanamsa, mean node. ℞ marks retrograde motion. This page interpolates daily tables the library generated; the library itself computes any instant directly.</p>
     </div>
 
-    <div class="step" data-step="ayana">
+    </div>
+
+    <div class="step ayana" data-step="ayana" data-moment="letters-assemble" data-moment-opts='{"spread":0.75}' aria-labelledby="ayana-title">
       <p class="kicker">The name</p>
-      <h2>Nir-ayana: without the drift</h2>
-      <p>The spring equinox slides backwards through the stars by about 50″ a year. Tropical astrology measures from the equinox. Sidereal astrology measures from the stars.</p>
-      <p class="figure"><span id="ayanamsa">24°14′</span><span class="figure-caption">between the two zodiacs on this date</span></p>
-      <p>Scroll here and the signs slide back to the equinox. The nakshatras stay where they are, because they belong to the stars.</p>
-      <p class="note">This page uses the library’s Lahiri compatibility anchor, fitted at J2000. Nirayana labels it as fitted, not published.</p>
+      <h2 id="ayana-title" class="mo-la__type">Measure from the stars</h2>
+      <div class="ayana-detail">
+        <div class="ayana-copy">
+          <p class="mo-la__sub">Nir-ayana means “without the drift.” The spring equinox slides backwards through the stars by about 50″ a year.</p>
+          <p>Tropical astrology measures from the equinox. Sidereal astrology measures from the stars. Scroll here and the signs slide back to the equinox; the nakshatras stay fixed to the stars.</p>
+          <p class="note">This page uses the library’s Lahiri compatibility anchor, fitted at J2000. Nirayana labels the anchor as fitted; published ayanamsa values are separate.</p>
+        </div>
+        <p class="figure"><span id="ayanamsa">24°14′</span><span class="figure-caption">between the two zodiacs on this date</span></p>
+      </div>
+    </div>
     </div>
   </section>
 
   <section class="band code-band" aria-labelledby="code-title">
-    <div class="split">
+    <div class="split wrap">
       <div>
         <h2 id="code-title">One call</h2>
-        <p>The same position in Swift and Python. The comment is the library’s own output for the release moment, 25 December 2026 at 18:00 UT.</p>
+        <p>The same position in Swift and Python. The comment is the library’s own output for 25 December 2026 at 18:00 UT.</p>
       </div>
       <div class="code">
         <div class="tabs" role="tablist" aria-label="Language">
@@ -132,9 +193,9 @@ print(moon.longitude)
   </section>
 
   <section class="band" id="validation" aria-labelledby="validation-title">
-    <div class="container">
-      <h2 id="validation-title">Checked against published sources</h2>
-      <p class="lede">Every row below ships in the repository, and the check runs offline. Each figure is the worst case, not the average.</p>
+    <div class="container wrap">
+      <h2 id="validation-title">Validation</h2>
+      <p class="lede">Every row below ships in the repository, and the check runs offline. Each figure is the worst case across the published rows.</p>
       <table class="checks">
         <thead><tr><th scope="col">What</th><th scope="col">Checked against</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Worst difference</th></tr></thead>
         <tbody>
@@ -151,13 +212,13 @@ print(moon.longitude)
       <pre class="command"><code>python tools/release_gate.py --kernel-name de440.bsp</code></pre>
       <div class="facts">
         <p>Written clean-room from public specifications. The source of every model is recorded in <a href="https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md">docs/PROVENANCE.md</a>.</p>
-        <p>Deliberately narrow: no asteroids, no fixed stars, one house system (whole sign). A date outside the kernel raises an error instead of guessing.</p>
+        <p>Deliberately narrow: no asteroids, no fixed stars, one house system (whole sign). A date outside the kernel raises an error and returns no position.</p>
       </div>
     </div>
   </section>
 
   <section class="band" id="install" aria-labelledby="install-title">
-    <div class="container">
+    <div class="container wrap">
       <h2 id="install-title">Install</h2>
       <dl class="install">
         <dt>Swift</dt>
@@ -169,14 +230,27 @@ print(moon.longitude)
         <dt>TypeScript</dt>
         <dd><p class="soon-line">Coming soon, in 1.2.0.</p></dd>
       </dl>
-      <a class="button big" href="https://github.com/nirayana/nirayana">Read the source on GitHub</a>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <span>Nirayana · MIT licence</span>
-  <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
+<footer class="footer closing">
+  <div class="sunset-band" aria-hidden="true"></div>
+  <div class="wrap">
+  <div class="footer-close">
+    <div>
+      <h2>Build with Nirayana</h2>
+      <p>Swift and Python, checked against published sources.</p>
+    </div>
+    <a class="button big" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
+  </div>
+  <div class="footer-word" aria-hidden="true">Nirayana</div>
+  <div class="footer-meta">
+    <span>Nirayana · MIT licence</span>
+    <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
+  </div>
+  </div>
 </footer>
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>
