@@ -38,12 +38,12 @@
   setTimeout(() => root.classList.add("m-enter-done"), 700);
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <script src="theme.js?v=1" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
 <!-- software · split hero · paper/topglow · footer-dark · close-word · space · solid · stack · letters-assemble -->
@@ -51,7 +51,7 @@
   <nav class="nav-inner wrap" aria-label="Site">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="brand" href="#top" aria-label="Nirayana home">
-      <span class="mark" data-mark="stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.5"/><circle class="mark-dot" cx="2.5" cy="12" r="2.5"/></svg>
       <span>Nirayana</span>
     </a>
     <div class="nav-links">
@@ -107,7 +107,7 @@
             <button id="play" class="icon" type="button" aria-label="Play">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg>
             </button>
-            <button id="speed" class="chip" type="button" aria-label="Change playback speed">Change speed: 1 day/s</button>
+            <button id="speed" class="chip" type="button" aria-label="Change playback speed (now 1 day/s)">1 day/s</button>
             <div class="field">
               <label for="when">Date and time</label>
               <input id="when" type="datetime-local" step="60">

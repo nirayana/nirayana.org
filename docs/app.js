@@ -233,6 +233,7 @@ function buildWheel() {
     } else if (graha.id === "moon") {
       el("circle", { r: 14, class: "moon-dark" }, node);
       graha.lit = el("path", { class: "moon-lit" }, node);
+      el("circle", { r: 14, class: "moon-rim" }, node);
     } else if (graha.id === "rahu" || graha.id === "ketu") {
       el("circle", { r: 8, class: "hollow" }, node);
     } else {
@@ -473,7 +474,8 @@ function wireControls() {
   ui.play.addEventListener("click", () => setPlaying(!state.playing));
   ui.speed.addEventListener("click", () => {
     state.speed = (state.speed + 1) % SPEEDS.length;
-    ui.speed.textContent = `Change speed: ${SPEEDS[state.speed].label}`;
+    ui.speed.textContent = SPEEDS[state.speed].label;
+    ui.speed.setAttribute("aria-label", `Change playback speed (now ${SPEEDS[state.speed].label})`);
   });
   ui.now.addEventListener("click", () => { setPlaying(false); setTime(nowJD(), false); state.followNow = true; syncHash(); });
   window.addEventListener("hashchange", () => { const jd = jdFromHash(); if (jd !== null) setTime(jd); });

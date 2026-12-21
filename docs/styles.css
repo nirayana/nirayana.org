@@ -8,18 +8,17 @@
   --faint-strong: rgba(24, 24, 27, 0.16);
   --line: rgba(24, 24, 27, 0.16);
   --line-strong: rgba(24, 24, 27, 0.34);
-  --accent: #fa520f;
-  --accent-hover: #d93f05;
+  --accent: #e39a2d;
+  --accent-hover: #cc8417;
   --accent-ink: #111111;
-  --accent-text: #bd3b08;
+  --accent-text: #9a5c00;
   --inv-bg: #18181b;
   --inv-ink: #fbfbf8;
   --inv-muted: #a8a8a0;
   --inv-line: rgba(251, 251, 248, 0.16);
-  --sunset-red: #e10500;
-  --sunset-orange: #fa520f;
-  --sunset-amber: #ffaf00;
-  --sunset-yellow: #ffd800;
+  --highlight: #f6d58e;
+  --moon-lit: #fff4d6;
+  --moon-shadow: #55554f;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-display: var(--sans);
@@ -43,10 +42,12 @@
   --faint-strong: rgba(245, 245, 242, 0.18);
   --line: rgba(245, 245, 242, 0.2);
   --line-strong: rgba(245, 245, 242, 0.38);
-  --accent: #ff6b35;
-  --accent-hover: #ff8a5c;
+  --accent: #e9a23b;
+  --accent-hover: #f0b45c;
   --accent-ink: #17171a;
-  --accent-text: #ff8a5c;
+  --accent-text: #f0b45c;
+  --moon-lit: var(--ink);
+  --moon-shadow: var(--bg-raised);
   --inv-bg: #050507;
   --inv-ink: #f5f5f2;
   --inv-muted: #a4a4ad;
@@ -66,7 +67,7 @@ body {
   text-rendering: optimizeLegibility;
   transition: background-color 240ms ease, color 240ms ease;
 }
-::selection { background: var(--sunset-yellow); color: #18181b; }
+::selection { background: var(--highlight); color: #18181b; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button { color: inherit; }
@@ -120,11 +121,8 @@ p { margin-bottom: 1em; text-wrap: pretty; }
   line-height: 1;
   letter-spacing: -0.03em;
 }
-.mark[data-mark="stack"] { width: 22px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-.mark[data-mark="stack"] i { display: block; height: 4px; border-radius: 1px; }
-.mark[data-mark="stack"] i:nth-child(1) { width: 100%; background: var(--sunset-red); }
-.mark[data-mark="stack"] i:nth-child(2) { width: 76%; background: var(--sunset-orange); }
-.mark[data-mark="stack"] i:nth-child(3) { width: 52%; background: var(--sunset-yellow); }
+.mark { width: 22px; height: 22px; flex: none; color: var(--ink); overflow: visible; }
+.mark .mark-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
 .nav-links { grid-column: 2; display: flex; align-items: center; justify-content: center; gap: 28px; }
 .nav-links a {
   position: relative;
@@ -241,16 +239,16 @@ p { margin-bottom: 1em; text-wrap: pretty; }
   padding: 20px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 78% 12%, rgba(250, 82, 15, 0.13), transparent 42%),
-    radial-gradient(circle at 12% 88%, rgba(255, 216, 0, 0.08), transparent 38%),
+    radial-gradient(circle at 78% 12%, rgba(227, 154, 45, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(227, 154, 45, 0.06), transparent 38%),
     var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
 :root[data-theme="dark"] .instrument-frame {
   background:
-    radial-gradient(circle at 78% 12%, rgba(255, 107, 53, 0.16), transparent 44%),
-    radial-gradient(circle at 12% 88%, rgba(255, 175, 0, 0.07), transparent 38%),
+    radial-gradient(circle at 78% 12%, rgba(233, 162, 59, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(233, 162, 59, 0.05), transparent 38%),
     var(--bg-raised);
 }
 .instrument-meta {
@@ -296,7 +294,7 @@ p { margin-bottom: 1em; text-wrap: pretty; }
 .controls { width: 100%; min-width: 0; }
 .control-row { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .field { flex: 0 1 220px; min-width: 190px; }
-.range-field { width: 100%; }
+.range-field { width: 100%; margin-top: 16px; }
 .field label, .range-field label { display: block; margin-bottom: 4px; color: var(--muted); font: 13px/1.2 var(--mono); }
 .chip, .segmented button, .icon {
   min-height: 44px;
@@ -432,7 +430,7 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 
 /* Sunset-edged closing footer */
 .footer { background: var(--inv-bg); color: var(--inv-ink); }
-.sunset-band { height: 8px; background: linear-gradient(90deg, var(--sunset-red) 0%, var(--sunset-orange) 38%, var(--sunset-amber) 70%, var(--sunset-yellow) 100%); }
+.sunset-band { height: 2px; background: var(--accent); }
 .footer > .wrap { width: min(100% - 2 * var(--gutter), 1280px); margin: 0 auto; }
 .footer-close {
   width: 100%;
@@ -486,8 +484,10 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 #wheel .graha .hollow { fill: var(--bg-raised); stroke: var(--ink); stroke-width: 1.5; transition: stroke 150ms ease; }
 #wheel .graha .sun-ring { fill: var(--bg-raised); stroke: var(--accent); stroke-width: 2; }
 #wheel .graha .sun-dot { fill: var(--accent); }
-#wheel .graha .moon-dark { fill: var(--bg-raised); stroke: var(--muted); stroke-width: 1; }
-#wheel .graha .moon-lit { fill: var(--ink); }
+/* The lit side is always the light colour, in both themes, so a full Moon never reads as a new one. */
+#wheel .graha .moon-dark { fill: var(--moon-shadow); }
+#wheel .graha .moon-lit { fill: var(--moon-lit); }
+#wheel .graha .moon-rim { fill: none; stroke: var(--muted); stroke-width: 1.2; }
 #wheel .graha.is-hot .disc { fill: var(--accent); }
 #wheel .graha.is-hot .hollow { stroke: var(--accent); }
 #wheel .graha:focus-visible .disc, #wheel .graha:focus-visible .hollow { stroke: var(--accent); stroke-width: 3; }
@@ -557,7 +557,7 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 @media (max-width: 760px) {
   :root { --nav-h: 112px; }
   .nav-inner { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
-  .brand { order: 1; }
+  .nav-inner .brand { order: 1; }
   .nav-actions { order: 2; margin-left: auto; }
   .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 16px; padding-top: 8px; border-top: 1px solid var(--faint); }
   .prelaunch .nav-inner { min-height: 64px; }
