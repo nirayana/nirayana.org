@@ -1,0 +1,4 @@
+.claude/
+tools/ephemeris-data/.build/
+.DS_Store
+screenshots-local/

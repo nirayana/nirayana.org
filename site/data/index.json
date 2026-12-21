@@ -1,0 +1,143 @@
+{
+  "ayanamsa" : "fitted to a reference implementation at J2000, not published",
+  "ayanamsa_offset" : 20,
+  "ayanamsa_scale" : 10000,
+  "bodies" : [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "mean_node"
+  ],
+  "chunks" : [
+    {
+      "days" : 3652,
+      "file" : "d1900.bin",
+      "jd0" : 2415020.5,
+      "year" : 1900
+    },
+    {
+      "days" : 3652,
+      "file" : "d1910.bin",
+      "jd0" : 2418672.5,
+      "year" : 1910
+    },
+    {
+      "days" : 3653,
+      "file" : "d1920.bin",
+      "jd0" : 2422324.5,
+      "year" : 1920
+    },
+    {
+      "days" : 3652,
+      "file" : "d1930.bin",
+      "jd0" : 2425977.5,
+      "year" : 1930
+    },
+    {
+      "days" : 3653,
+      "file" : "d1940.bin",
+      "jd0" : 2429629.5,
+      "year" : 1940
+    },
+    {
+      "days" : 3652,
+      "file" : "d1950.bin",
+      "jd0" : 2433282.5,
+      "year" : 1950
+    },
+    {
+      "days" : 3653,
+      "file" : "d1960.bin",
+      "jd0" : 2436934.5,
+      "year" : 1960
+    },
+    {
+      "days" : 3652,
+      "file" : "d1970.bin",
+      "jd0" : 2440587.5,
+      "year" : 1970
+    },
+    {
+      "days" : 3653,
+      "file" : "d1980.bin",
+      "jd0" : 2444239.5,
+      "year" : 1980
+    },
+    {
+      "days" : 3652,
+      "file" : "d1990.bin",
+      "jd0" : 2447892.5,
+      "year" : 1990
+    },
+    {
+      "days" : 3653,
+      "file" : "d2000.bin",
+      "jd0" : 2451544.5,
+      "year" : 2000
+    },
+    {
+      "days" : 3652,
+      "file" : "d2010.bin",
+      "jd0" : 2455197.5,
+      "year" : 2010
+    },
+    {
+      "days" : 3653,
+      "file" : "d2020.bin",
+      "jd0" : 2458849.5,
+      "year" : 2020
+    },
+    {
+      "days" : 3652,
+      "file" : "d2030.bin",
+      "jd0" : 2462502.5,
+      "year" : 2030
+    },
+    {
+      "days" : 3653,
+      "file" : "d2040.bin",
+      "jd0" : 2466154.5,
+      "year" : 2040
+    },
+    {
+      "days" : 3652,
+      "file" : "d2050.bin",
+      "jd0" : 2469807.5,
+      "year" : 2050
+    },
+    {
+      "days" : 3653,
+      "file" : "d2060.bin",
+      "jd0" : 2473459.5,
+      "year" : 2060
+    },
+    {
+      "days" : 3652,
+      "file" : "d2070.bin",
+      "jd0" : 2477112.5,
+      "year" : 2070
+    },
+    {
+      "days" : 3653,
+      "file" : "d2080.bin",
+      "jd0" : 2480764.5,
+      "year" : 2080
+    },
+    {
+      "days" : 3652,
+      "file" : "d2090.bin",
+      "jd0" : 2484417.5,
+      "year" : 2090
+    }
+  ],
+  "format" : 1,
+  "kernel" : "JPL DE440 (de440.bsp)",
+  "library" : "Nirayana 1.1.2",
+  "longitude_scale" : 100,
+  "sampling" : "daily at 00:00 UT1",
+  "zodiac" : "sidereal; mean-equinox longitude minus ayanamsa"
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirayana: sidereal positions from JPL DE440</title>
+<meta name="description" content="An open-source sidereal ephemeris for Swift and Python, built on NASA JPL DE440 and checked against published sources. MIT licence.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <a href="#validation">Validation</a>
+  <a href="#install">Install</a>
+  <a href="https://github.com/nirayana/nirayana">GitHub</a>
+</nav>
+
+<main>
+  <section class="story" aria-label="Nirayana and the sky wheel">
+    <div class="step hero" data-step="hero">
+      <p class="eyebrow">v1.1.2 · MIT · Swift and Python</p>
+      <h1>Nirayana</h1>
+      <p class="deva" lang="sa">निरयण</p>
+      <p class="lead">Sidereal planetary positions from NASA JPL’s DE440 ephemeris, as a library for Swift and Python.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/nirayana/nirayana">View on GitHub</a>
+        <a class="textlink" href="#install">Install</a>
+      </div>
+      <p class="hint">The wheel shows the sky now. Drag the slider to travel from 1900 to 2099.</p>
+    </div>
+
+    <div class="instrument">
+      <svg id="wheel" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="wheel-title">
+        <title id="wheel-title">Geocentric sidereal positions of the nine grahas on the zodiac and nakshatra rings</title>
+      </svg>
+      <div class="controls">
+        <div class="control-row">
+          <button id="play" class="icon" type="button" aria-label="Play">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg>
+          </button>
+          <button id="speed" class="chip" type="button" aria-label="Playback speed">1 day/s</button>
+          <input id="when" type="datetime-local" step="60" aria-label="Date and time, local">
+          <button id="now" class="chip" type="button">Now</button>
+          <div class="segmented" role="group" aria-label="Zodiac">
+            <button id="mode-sidereal" type="button" aria-pressed="true">Sidereal</button>
+            <button id="mode-tropical" type="button" aria-pressed="false">Tropical</button>
+          </div>
+        </div>
+        <input id="scrub" type="range" step="1" aria-label="Travel between 1900 and 2099">
+        <div class="scale" aria-hidden="true"><span>1900</span><span>1950</span><span>2000</span><span>2050</span><span>2100</span></div>
+      </div>
+    </div>
+
+    <div class="step" data-step="positions">
+      <p class="kicker">Positions</p>
+      <h2 id="date-heading">Loading the sky…</h2>
+      <p class="panchang" id="panchang">&nbsp;</p>
+      <table class="readout" aria-describedby="readout-note">
+        <thead><tr><th scope="col">Graha</th><th scope="col" id="sign-head">Rashi</th><th scope="col" class="num">Degree</th><th scope="col">Nakshatra</th></tr></thead>
+        <tbody id="readout"></tbody>
+      </table>
+      <p class="note" id="readout-note">Geocentric, Lahiri ayanamsa, mean node. ℞ marks retrograde motion. This page interpolates daily tables the library generated; the library itself computes any instant directly.</p>
+    </div>
+
+    <div class="step" data-step="ayana">
+      <p class="kicker">The name</p>
+      <h2>Nir-ayana: without the drift</h2>
+      <p>The spring equinox slides backwards through the stars by about 50″ a year. Tropical astrology measures from the equinox. Sidereal astrology measures from the stars.</p>
+      <p class="figure"><span id="ayanamsa">24°14′</span><span class="figure-caption">between the two zodiacs on this date</span></p>
+      <p>Scroll here and the signs slide back to the equinox. The nakshatras stay where they are, because they belong to the stars.</p>
+      <p class="note">This page uses the library’s Lahiri compatibility anchor, fitted at J2000. Nirayana labels it as fitted, not published.</p>
+    </div>
+  </section>
+
+  <section class="band code-band" aria-labelledby="code-title">
+    <div class="split">
+      <div>
+        <h2 id="code-title">One call</h2>
+        <p>The same position in Swift and Python. The comment is the library’s own output for the release moment, 25 December 2026 at 18:00 UT.</p>
+      </div>
+      <div class="code">
+        <div class="tabs" role="tablist" aria-label="Language">
+          <button role="tab" id="tab-swift" aria-controls="panel-swift" aria-selected="true" type="button">Swift</button>
+          <button role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1" type="button">Python</button>
+          <button role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" tabindex="-1" type="button">TypeScript <span class="soon">soon</span></button>
+        </div>
+<pre role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><code>import Nirayana
+
+let eph = try Ephemeris(url: kernelURL)  <span class="c">// de440.bsp</span>
+let t = try Instant(year: 2026, month: 12, day: 25, hour: 18)
+let lahiri = try Ayanamsa(.lahiri, anchorMode: .referenceJ2000)
+let moon = try eph.position(.moon, at: t, zodiac: .sidereal(lahiri))
+
+print(moon.longitude)
+<span class="c">// 93.75002057952327, Karka 3°45′, in Pushya</span></code></pre>
+<pre role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
+
+eph = Ephemeris(kernel_path)  <span class="c"># de440.bsp</span>
+t = Instant.from_calendar(2026, 12, 25, hour=18)
+lahiri = Ayanamsa("lahiri", anchor_mode="reference_j2000")
+moon = eph.position("moon", t, zodiac=Sidereal(lahiri))
+
+print(moon.longitude)
+<span class="c"># 93.75002057952327, Karka 3°45′, in Pushya</span></code></pre>
+<div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" class="soon-panel" hidden>
+  <p>TypeScript arrives in 1.2.0: the same API for browsers and Node, held to the same checks before it ships.</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="validation" aria-labelledby="validation-title">
+    <div class="container">
+      <h2 id="validation-title">Checked against published sources</h2>
+      <p class="lede">Every row below ships in the repository, and the check runs offline. Each figure is the worst case, not the average.</p>
+      <table class="checks">
+        <thead><tr><th scope="col">What</th><th scope="col">Checked against</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Worst difference</th></tr></thead>
+        <tbody>
+          <tr><td>Planet and Moon positions</td><td>JPL Horizons</td><td class="num">683</td><td class="num">0.023″ in longitude</td></tr>
+          <tr><td>Ephemeris file reading</td><td>JPL testpo.440</td><td class="num">412</td><td class="num">4.4 × 10⁻¹⁶ au</td></tr>
+          <tr><td>Sidereal time</td><td>ERFA and JPL Horizons</td><td class="num">580</td><td class="num">0.000024 s</td></tr>
+          <tr><td>Ascendant and MC</td><td>JPL Horizons</td><td class="num">324</td><td class="num">0.00043″</td></tr>
+          <tr><td>Sunrise and sunset</td><td>JPL Horizons</td><td class="num">192</td><td class="num">0.03 s</td></tr>
+          <tr><td>Solar and lunar eclipses</td><td>NASA Five Millennium Canon</td><td class="num">604</td><td class="num">types exact; 0.6 s solar, 15.4 s lunar</td></tr>
+          <tr><td>Calendar conversion</td><td>JPL Horizons</td><td class="num">12</td><td class="num">exact</td></tr>
+        </tbody>
+        <tfoot><tr><td>10 files</td><td></td><td class="num">2,807</td><td class="num">0 failures</td></tr></tfoot>
+      </table>
+      <pre class="command"><code>python tools/release_gate.py --kernel-name de440.bsp</code></pre>
+      <div class="facts">
+        <p>Written clean-room from public specifications. The source of every model is recorded in <a href="https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md">docs/PROVENANCE.md</a>.</p>
+        <p>Deliberately narrow: no asteroids, no fixed stars, one house system (whole sign). A date outside the kernel raises an error instead of guessing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="container">
+      <h2 id="install-title">Install</h2>
+      <dl class="install">
+        <dt>Swift</dt>
+        <dd><pre><code>.package(url: "https://github.com/nirayana/nirayana.git", from: "1.1.2")</code></pre></dd>
+        <dt>Python</dt>
+        <dd><pre><code>pip install 'git+https://github.com/nirayana/nirayana.git@1.1.2#subdirectory=python'</code></pre></dd>
+        <dt>Kernel</dt>
+        <dd><pre><code>python3 tools/fetch_de440.py de440.bsp</code></pre><p>Run from a source checkout. It checks the file’s size and SHA-256; the kernel is never bundled.</p></dd>
+        <dt>TypeScript</dt>
+        <dd><p class="soon-line">Coming soon, in 1.2.0.</p></dd>
+      </dl>
+      <a class="button big" href="https://github.com/nirayana/nirayana">Read the source on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Nirayana · MIT licence</span>
+  <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
+</footer>
+</body>
+</html>
