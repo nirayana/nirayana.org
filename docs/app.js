@@ -443,25 +443,72 @@ function syncHash() {
   }, 400);
 }
 
-// ---------- release countdown (shown only before launch) ----------
-const RELEASE_MS = Date.UTC(2026, 11, 25, 18, 0, 0);
-function tickCountdown() {
-  if (!document.documentElement.classList.contains("prelaunch")) return;
-  const box = document.getElementById("countdown");
-  if (!box) return;
-  let s = Math.max(0, Math.floor((RELEASE_MS - Date.now()) / 1000));
-  const d = Math.floor(s / 86400); s -= d * 86400;
-  const h = Math.floor(s / 3600); s -= h * 3600;
-  const m = Math.floor(s / 60); s -= m * 60;
-  document.getElementById("cd-d").textContent = String(d);
-  document.getElementById("cd-h").textContent = pad(h);
-  document.getElementById("cd-m").textContent = pad(m);
-  document.getElementById("cd-s").textContent = pad(s);
-  if (Date.now() >= RELEASE_MS) {
-    box.classList.add("is-due");
-    const opens = document.querySelector(".opens");
-    if (opens) opens.textContent = "Opening now";
+// ---------- release countdown ----------
+const RELEASE_MS = Date.UTC(2026, 11, 25, 18);
+const stillCountdown = matchMedia("(prefers-reduced-motion: reduce)");
+
+function setFlap(unit, next) {
+  const previous = unit.dataset.value;
+  if (previous === next) return;
+  const [top, bottom, folding, unfolding] = unit.querySelectorAll(".flip-value");
+  clearTimeout(unit.flipTimer);
+  unit.classList.remove("is-flipping");
+  unit.dataset.value = next;
+  if (!previous || stillCountdown.matches) {
+    top.textContent = bottom.textContent = next;
+    return;
   }
+  top.textContent = unfolding.textContent = next;
+  bottom.textContent = folding.textContent = previous;
+  void unit.offsetWidth;
+  unit.classList.add("is-flipping");
+  unit.flipTimer = setTimeout(() => {
+    bottom.textContent = next;
+    unit.classList.remove("is-flipping");
+  }, 360);
+}
+
+function startCountdown() {
+  const box = document.getElementById("countdown");
+  const text = document.getElementById("countdown-text");
+  const units = [...box.querySelectorAll(".flip-unit")];
+  function tick() {
+    const remaining = Math.max(0, Math.ceil((RELEASE_MS - Date.now()) / 1000));
+    const values = [
+      Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60, remaining % 60,
+    ];
+    units.forEach((unit, index) => setFlap(unit, pad(values[index])));
+    const labels = ["day", "hour", "minute", "second"];
+    text.textContent = values.map((value, index) => `${value} ${labels[index]}${value === 1 ? "" : "s"}`).join(", ");
+    if (remaining > 0) return;
+    box.classList.add("is-due");
+    document.querySelector(".opens").textContent = "Launch checks in progress";
+  }
+  tick();
+  if (Date.now() < RELEASE_MS) {
+    const interval = setInterval(() => {
+      tick();
+      if (Date.now() >= RELEASE_MS) clearInterval(interval);
+    }, 1000);
+  }
+}
+
+function wireLaunchPrompt() {
+  const button = document.getElementById("copy-launch-prompt");
+  const prompt = document.getElementById("launch-prompt");
+  const status = document.getElementById("launch-copy-status");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      status.textContent = "Copied. Open an agent and paste the prompt.";
+    } catch {
+      prompt.focus();
+      prompt.select();
+      status.textContent = "Copy the selected prompt, then paste it into your agent.";
+    }
+  });
 }
 
 // ---------- controls ----------
@@ -582,8 +629,10 @@ function wirePointerGlow() {
 
 async function main() {
   if (new URLSearchParams(location.search).has("card")) document.documentElement.classList.add("card");
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
+  if (document.documentElement.classList.contains("prelaunch")) {
+    startCountdown();
+    wireLaunchPrompt();
+  }
   for (const id of ["wheel", "readout", "play", "speed", "when", "now", "scrub", "panchang", "ayanamsa"]) {
     ui[id] = document.getElementById(id);
   }
