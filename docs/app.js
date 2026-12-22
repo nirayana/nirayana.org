@@ -30,6 +30,7 @@ const GRAHAS = [
   { id: "ketu", name: "Ketu", sub: "south node", abbr: "Ke", index: 7, lane: 128, offset: 180 },
 ];
 const CAN_RETRO = new Set(["mars", "mercury", "jupiter", "venus", "saturn"]);
+const PLANET_RADII = { mercury: 8.5, venus: 11, mars: 8.5, jupiter: 10.5, saturn: 11 };
 
 const SPEEDS = [
   { days: 1 / 24, label: "1 hour/s" },
@@ -237,7 +238,18 @@ function buildWheel() {
     } else if (graha.id === "rahu" || graha.id === "ketu") {
       el("circle", { r: 8, class: "hollow" }, node);
     } else {
-      el("circle", { r: 8.5, class: "disc" }, node);
+      const r = PLANET_RADII[graha.id];
+      const light = el("g", { class: "planet-light" }, node);
+      graha.light = light;
+      const defs = el("defs", {}, light);
+      const gradient = el("radialGradient", { id: `${graha.id}-sphere`, cx: "30%", cy: "30%", r: "80%" }, defs);
+      el("stop", { offset: "0%", class: "sphere-highlight" }, gradient);
+      el("stop", { offset: "48%", class: "sphere-mid" }, gradient);
+      el("stop", { offset: "100%", class: "sphere-shadow" }, gradient);
+      el("circle", { r, class: "planet-sphere", fill: `url(#${graha.id}-sphere)` }, light);
+      const gx = fx(-r * 0.28), gy = fx(-r * 0.28);
+      el("ellipse", { cx: gx, cy: gy, rx: fx(r * 0.24), ry: fx(r * 0.11), class: "planet-glint", transform: `rotate(-45 ${gx} ${gy})` }, light);
+      el("circle", { r, class: "planet-rim" }, light);
     }
     graha.node = node;
     graha.label = el("text", { class: "graha-label", "text-anchor": "middle", "dominant-baseline": "central" }, ui.labels);
@@ -317,7 +329,7 @@ function draw(now) {
     const len = Math.hypot(dx, dy) || 1;
     dx /= len; dy /= len;
     const side = Math.abs(dx) > 0.35;
-    const gap = (graha.id === "sun" || graha.id === "moon" ? 14 : 8.5) + (side ? 7 : 16);
+    const gap = (graha.id === "sun" || graha.id === "moon" ? 14 : (PLANET_RADII[graha.id] || 8.5)) + (side ? 7 : 16);
     graha.label.setAttribute("x", fx(x + dx * gap));
     graha.label.setAttribute("y", fx(y + dy * gap));
     graha.label.setAttribute("text-anchor", side ? (dx > 0 ? "start" : "end") : "middle");
@@ -325,11 +337,16 @@ function draw(now) {
     const retro = CAN_RETRO.has(graha.id) && s.speed[graha.index] < 0;
     graha.label.textContent = retro ? `${graha.abbr}℞` : graha.abbr;
     graha.retro = retro;
-    if (graha.lit) {
-      const elongation = norm(moon - sun);
-      graha.lit.setAttribute("d", moonPath(elongation));
+    if (graha.lit || graha.light) {
       const [ux, uy] = polar(sun, 1);
-      graha.lit.setAttribute("transform", `rotate(${fx(Math.atan2(uy, ux) * 180 / Math.PI)})`);
+      const sunAngle = Math.atan2(uy, ux) * 180 / Math.PI;
+      if (graha.lit) {
+        const elongation = norm(moon - sun);
+        graha.lit.setAttribute("d", moonPath(elongation));
+        graha.lit.setAttribute("transform", `rotate(${fx(sunAngle)})`);
+      }
+      // The sphere's highlight starts at -135°, then faces the same Sun direction as the Moon.
+      if (graha.light) graha.light.setAttribute("transform", `rotate(${fx(sunAngle + 135)})`);
     }
   });
 
@@ -528,6 +545,41 @@ function wireControls() {
   steps[0].classList.add("is-active");
 }
 
+function wirePointerGlow() {
+  const frame = ui.wheel.closest(".instrument-frame");
+  const canHover = matchMedia("(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+  let x = 0, y = 0, pending = 0;
+
+  function hide() {
+    if (pending) cancelAnimationFrame(pending);
+    pending = 0;
+    frame.classList.remove("has-pointer-glow");
+  }
+
+  function move(event) {
+    if (!canHover.matches || event.pointerType === "touch") {
+      hide();
+      return;
+    }
+    x = event.clientX;
+    y = event.clientY;
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      const rect = frame.getBoundingClientRect();
+      frame.style.setProperty("--glow-x", `${x - rect.left - frame.clientLeft}px`);
+      frame.style.setProperty("--glow-y", `${y - rect.top - frame.clientTop}px`);
+      frame.classList.add("has-pointer-glow");
+    });
+  }
+
+  frame.addEventListener("pointerenter", move);
+  frame.addEventListener("pointermove", move);
+  frame.addEventListener("pointerleave", hide);
+  frame.addEventListener("pointercancel", hide);
+  canHover.addEventListener("change", hide);
+}
+
 async function main() {
   if (new URLSearchParams(location.search).has("card")) document.documentElement.classList.add("card");
   tickCountdown();
@@ -540,6 +592,7 @@ async function main() {
   ui.sidereal = document.getElementById("mode-sidereal");
   ui.tropical = document.getElementById("mode-tropical");
   buildWheel();
+  wirePointerGlow();
   buildReadout();
   try {
     await loadIndex();

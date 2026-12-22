@@ -38,12 +38,12 @@
   setTimeout(() => root.classList.add("m-enter-done"), 700);
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=7">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <script src="theme.js?v=1" defer></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=6" defer></script>
 </head>
 <body>
 <!-- software · split hero · paper/topglow · footer-dark · close-word · space · solid · stack · letters-assemble -->
@@ -99,6 +99,7 @@
 
     <div class="instrument" data-enter-media>
       <div class="instrument-frame">
+        <div class="wheel-pointer-glow" aria-hidden="true"></div>
         <div class="instrument-meta"><span><span class="live-dot" aria-hidden="true"></span>Live sky</span><span>DE440 · 1900–2099</span></div>
         <svg id="wheel" viewBox="-500 -500 1000 1000" role="img" aria-labelledby="wheel-title">
           <title id="wheel-title">Geocentric sidereal positions of the nine grahas on the zodiac and nakshatra rings</title>
@@ -141,9 +142,10 @@
 
     </div>
 
-    <div class="step ayana" data-step="ayana" data-moment="letters-assemble" data-moment-opts='{"spread":0.75}' aria-labelledby="ayana-title">
+    <div class="step ayana" data-step="ayana" data-moment="letters-assemble" data-moment-opts='{"spread":1.15,"from":1.05,"to":0.38}' aria-labelledby="ayana-title">
       <p class="kicker">The name</p>
-      <h2 id="ayana-title" class="mo-la__type">Measure from the stars</h2>
+      <h2 id="ayana-title" class="mo-la__type"><span class="kinetic-small">Measure from the</span> <span class="kinetic-star">stars</span></h2>
+      <div class="kinetic-orbit" aria-hidden="true"><span></span></div>
       <div class="ayana-detail">
         <div class="ayana-copy">
           <p class="mo-la__sub">Nir-ayana, <span class="deva" lang="sa">निर् + अयन</span>, means “without the drift.” The spring equinox slides backwards through the stars by about 50″ a year.</p>
