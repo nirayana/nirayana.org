@@ -604,7 +604,8 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 .launch-agent > summary::-webkit-details-marker { display: none; }
 .launch-agent > summary::after { content: ""; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; margin: -3px 0 0 9px; transform: rotate(45deg); }
 .launch-agent[open] > summary::after { transform: rotate(225deg); margin-top: 3px; }
-.launch-agent-panel { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; max-width: 416px; width: 100%; padding: 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); }
+.launch-agent[open] { flex: 1 0 100%; min-width: 0; }
+.launch-agent-panel { max-width: 416px; margin-top: 8px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); }
 .launch-agent-panel label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 14px; }
 .launch-agent-panel textarea { display: block; width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg-raised); color: var(--ink); font: 13px/1.5 var(--sans); }
 .launch-agent-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
