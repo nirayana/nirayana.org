@@ -444,7 +444,7 @@ function syncHash() {
 }
 
 // ---------- release countdown ----------
-const RELEASE_MS = Date.UTC(2026, 11, 25, 18);
+const RELEASE_MS = Date.UTC(2026, 11, 26, 18);
 const stillCountdown = matchMedia("(prefers-reduced-motion: reduce)");
 
 function setFlap(unit, next) {
