@@ -1,0 +1,22 @@
+# Nirayana
+
+> Nirayana is an MIT-licensed sidereal ephemeris for Swift, Python and TypeScript. It reads NASA JPL DE440 kernels for planetary positions and makes ayanamsa anchors explicit.
+
+The first public release is 1.2.0. Planetary calculations that require JPL data use an external kernel, which is available separately. The public release gate covers 2,807 rows in 10 files. The largest planet and Moon longitude difference in the published JPL Horizons checks was 0.023 arcseconds. That figure describes the published checks.
+
+## Build with Nirayana
+
+- [Quickstart and kernel setup](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install): Swift Package Manager, Python, TypeScript, and a verified kernel download.
+- [Adoption conventions](https://github.com/nirayana/nirayana/blob/1.2.0/docs/CONVENTIONS.md): Frames, time scales, and sidereal choices.
+- [Release gate](https://github.com/nirayana/nirayana/blob/1.2.0/docs/RELEASE-GATE.md): How to run validation and interpret the results.
+- [MIT license](https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE): Library license.
+
+## Use Nirayana from an AI
+
+- Hosted MCP server, an early test with a shared daily limit and no account: https://mcp.nirayana.org/mcp
+- Command-line tool. It calculates on the user's own computer, so prefer it.
+
+## Live examples
+
+- [Astral Journey](https://astral.sidc.ai/): A sidereal birth chart app using AstralEngine powered by Nirayana.
+- [Your Sky](https://sky.sidc.ai/): An interactive sky wheel with shareable moments.

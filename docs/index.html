@@ -1,20 +1,36 @@
 <!doctype html>
-<!-- Before the release this page shows only the hero and a countdown. The go-live job removes class="prelaunch" once Nirayana 1.2.0 is public. -->
-<html lang="en" class="prelaunch" data-type="software" data-radius="sharp" data-buttons="solid">
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nirayana: sidereal ephemeris for Swift and Python</title>
-<meta name="description" content="An open-source sidereal ephemeris for Swift and Python, built on NASA JPL DE440 and checked against published sources. MIT licence.">
+<title>Nirayana: sidereal ephemeris for Swift, Python and TypeScript</title>
+<meta name="description" content="An open-source sidereal ephemeris for Swift, Python and TypeScript, built on NASA JPL DE440 and checked against published sources. MIT licence.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbf8">
 <link rel="canonical" href="https://nirayana.org/">
+<link rel="describedby" href="/llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Nirayana",
+  "url": "https://nirayana.org/",
+  "description": "MIT-licensed sidereal ephemeris for Swift, Python and TypeScript using NASA JPL DE440 kernels for planetary positions.",
+  "codeRepository": "https://github.com/nirayana/nirayana",
+  "license": "https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE",
+  "programmingLanguage": [
+    "Swift",
+    "Python"
+  ],
+  "version": "1.2.0"
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nirayana.org/">
-<meta property="og:title" content="Nirayana: sidereal ephemeris for Swift and Python">
-<meta property="og:description" content="Planetary positions from NASA JPL DE440, within 0.023″ of JPL Horizons. Open source under the MIT licence.">
+<meta property="og:title" content="Nirayana: sidereal ephemeris for Swift, Python and TypeScript">
+<meta property="og:description" content="Planetary positions from NASA JPL DE440. In our published checks against JPL Horizons, the largest planet and Moon longitude difference was 0.023″. Open source under the MIT licence.">
 <meta property="og:image" content="https://nirayana.org/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,12 +54,14 @@
   setTimeout(() => root.classList.add("m-enter-done"), 700);
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="page.css?v=1">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <script src="theme.js?v=1" defer></script>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
+<script src="page.js?v=1" defer></script>
 </head>
 <body>
 <!-- software · split hero · paper/topglow · footer-dark · close-word · space · solid · stack · letters-assemble -->
@@ -55,9 +73,10 @@
       <span>Nirayana</span>
     </a>
     <div class="nav-links">
-      <a href="#validation">Validation</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/nirayana/nirayana">GitHub</a>
+      <a href="#ask">Ask</a>
+      <a href="#look">Look</a>
+      <a href="#build">Build</a>
+      <a href="#about">About</a>
     </div>
     <div class="nav-actions">
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
@@ -65,7 +84,7 @@
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.2A7 7 0 0 1 7.8 3.2a7 7 0 1 0 9 9Z"/></svg>
         <span class="theme-label">Dark</span>
       </button>
-      <a class="button nav-cta after-launch" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
+      <a class="button nav-cta after-launch" href="https://github.com/nirayana/nirayana">GitHub</a>
     </div>
   </nav>
 </header>
@@ -75,79 +94,37 @@
     <div class="wrap">
     <div class="story-main">
     <div class="step hero" data-step="hero" data-enter aria-labelledby="hero-title">
-      <p class="eyebrow">v1.2.0 · MIT · Swift and Python</p>
+      <p class="eyebrow">Small alpha · v1.2.0 · MIT</p>
       <h1 id="hero-title" class="hero-title">
         <span class="wordmark">Nirayana</span>
         <span class="deva" lang="sa">निरयण</span>
-        <span class="category">Sidereal ephemeris for Swift and Python</span>
+        <span class="category">Have your AI read your chart</span>
       </h1>
-      <p class="lead">Planetary positions from NASA JPL DE440, within 0.023″ of JPL Horizons. Open source under the MIT licence.</p>
+      <p class="lead">Your AI has the words. Nirayana has the sky: real planet positions from NASA JPL data, measured from the stars. Free and open source.</p>
       <div class="actions after-launch">
-        <a class="button" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
-        <a class="textlink" href="#install">Install Nirayana</a>
+        <details class="launch-agent install-agent">
+          <summary class="button">Install via my agent</summary>
+          <div class="launch-agent-panel">
+            <label for="install-prompt">Copy this, then paste it into your AI. It does the rest.</label>
+            <textarea id="install-prompt" rows="6" readonly>Install Nirayana for me, so you can look up where the planets were instead of guessing.
+
+1. Prefer the command-line tool. It runs on my computer, so the calculation stays here. If you can run commands, check for it with "nirayana --version" and update it if it is old. If it is missing, run "brew install nirayana/tap/nirayana", then "nirayana fetch-data" to get 33 MB of planet data from NASA JPL.
+2. If you can't run commands, or the tool can't be installed, add this MCP server instead: https://mcp.nirayana.org/mcp. It needs no account. My birth date, time and place will be sent there for the calculation. If you can't add it yourself, tell me where to click.
+3. Test it. On 25 December 2026 at 18:00 UTC, in the Lahiri sidereal zodiac, the Sun is at 9°42'56" Sagittarius. If you get anything else, stop and tell me.
+4. Tell me which one you installed. Then ask for my birth date, time and place, and read my chart.
+
+Both use the same NASA data and give the same positions. Install nothing else, and never estimate a position yourself.</textarea>
+            <div class="launch-agent-links">
+              <button id="copy-install-prompt" class="chip" type="button" hidden>Copy prompt</button>
+              <a href="#ask">What will it install?</a>
+            </div>
+            <p id="install-copy-status" class="launch-copy-status" role="status"></p>
+          </div>
+        </details>
+        <a class="button button-quiet" href="#ask">MCP</a>
+        <a class="button button-quiet" href="https://github.com/nirayana/nirayana">GitHub</a>
       </div>
       <p class="hint after-launch">The wheel shows the sky now. Drag the slider to travel from 1900 to 2099; the address links to the moment you pick.</p>
-      <div class="prelaunch-only">
-        <p class="opens">Open source on <time datetime="2027-01-04T18:00:00Z">4 January 2027</time></p>
-        <p class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Time until release">
-          <span class="sr-only" id="countdown-text">Launch on 4 January at 18:00 UTC</span>
-          <span class="flip-unit" data-unit="d" aria-hidden="true">
-            <span class="flip-card">
-              <span class="flip-half flip-top flip-static-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-static-bottom"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-top flip-leaf flip-leaf-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-leaf flip-leaf-bottom"><span class="flip-value">–</span></span>
-            </span>
-            <span class="flip-label">days</span>
-          </span>
-          <span class="flip-unit" data-unit="h" aria-hidden="true">
-            <span class="flip-card">
-              <span class="flip-half flip-top flip-static-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-static-bottom"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-top flip-leaf flip-leaf-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-leaf flip-leaf-bottom"><span class="flip-value">–</span></span>
-            </span>
-            <span class="flip-label">hours</span>
-          </span>
-          <span class="flip-unit" data-unit="m" aria-hidden="true">
-            <span class="flip-card">
-              <span class="flip-half flip-top flip-static-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-static-bottom"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-top flip-leaf flip-leaf-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-leaf flip-leaf-bottom"><span class="flip-value">–</span></span>
-            </span>
-            <span class="flip-label">min</span>
-          </span>
-          <span class="flip-unit" data-unit="s" aria-hidden="true">
-            <span class="flip-card">
-              <span class="flip-half flip-top flip-static-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-static-bottom"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-top flip-leaf flip-leaf-top"><span class="flip-value">–</span></span>
-              <span class="flip-half flip-bottom flip-leaf flip-leaf-bottom"><span class="flip-value">–</span></span>
-            </span>
-            <span class="flip-label">sec</span>
-          </span>
-        </p>
-        <p class="launch-times">10:00 PT · 18:00 UTC · 23:30 IST</p>
-        <div class="launch-actions">
-          <a class="button" href="nirayana-launch.ics" download>Remind me</a>
-          <details class="launch-agent">
-            <summary class="button">Remind my agent</summary>
-            <div class="launch-agent-panel">
-              <label for="launch-prompt">Copy this prompt, then paste it into your agent.</label>
-              <textarea id="launch-prompt" rows="5" readonly>Create a one-time scheduled task for 4 January 2027 at 18:00 UTC (10:00 PT and 23:30 IST) to remind me that Nirayana 1.2.0 is launching. Include https://nirayana.org/ in the task. Confirm the reminder time in my local timezone before saving it. If scheduled tasks are not available in this chat or plan, tell me and give me the reminder details to add manually.</textarea>
-              <div class="launch-agent-links">
-                <button id="copy-launch-prompt" class="chip" type="button" hidden>Copy prompt</button>
-                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
-                <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a>
-                <a href="https://chat.mistral.ai/" target="_blank" rel="noopener noreferrer">Mistral</a>
-                <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
-              </div>
-              <p id="launch-copy-status" class="launch-copy-status" role="status"></p>
-            </div>
-          </details>
-        </div>
-      </div>
       <noscript><p class="hint">The sky wheel needs JavaScript.</p></noscript>
     </div>
 
@@ -196,35 +173,79 @@
 
     </div>
 
-    <div class="step ayana" data-step="ayana" data-moment="letters-assemble" data-moment-opts='{"spread":1.15,"from":1.05,"to":0.38}' aria-labelledby="ayana-title">
-      <p class="kicker">The name</p>
-      <h2 id="ayana-title" class="mo-la__type"><span class="kinetic-small">Measure from the</span> <span class="kinetic-star">stars</span></h2>
-      <div class="kinetic-orbit" aria-hidden="true"><span></span></div>
-      <div class="ayana-detail">
-        <div class="ayana-copy">
-          <p class="mo-la__sub">Nir-ayana, <span class="deva" lang="sa">निर् + अयन</span>, means “without the drift.” The spring equinox slides backwards through the stars by about 50″ a year.</p>
-          <p>Tropical astrology measures from the equinox. Sidereal astrology measures from the stars. Scroll here and the signs slide back to the equinox; the nakshatras stay fixed to the stars.</p>
-          <p class="note">This page uses the library’s Lahiri compatibility anchor, fitted at J2000. Nirayana labels the anchor as fitted; published ayanamsa values are separate.</p>
-        </div>
-        <p class="figure"><span id="ayanamsa">24°14′</span><span class="figure-caption">between the two zodiacs on this date</span></p>
-      </div>
-    </div>
     </div>
   </section>
 
-  <section class="band code-band" aria-labelledby="code-title">
-    <div class="split wrap">
-      <div>
-        <h2 id="code-title">One call</h2>
-        <p>The same position in Swift and Python. The comment is the library’s own output for 25 December 2026 at 18:00 UT.</p>
-      </div>
-      <div class="code">
-        <div class="tabs" role="tablist" aria-label="Language">
-          <button role="tab" id="tab-swift" aria-controls="panel-swift" aria-selected="true" type="button">Swift</button>
-          <button role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1" type="button">Python</button>
-          <button role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" tabindex="-1" type="button">TypeScript <span class="soon">soon</span></button>
+  <nav class="doors wrap" aria-label="What you can do here">
+    <a href="#ask"><span class="door-word">Ask</span><span>with the AI you already use</span>
+      <span class="peek"><span class="peek-say">Read my birth chart.</span>Moon in Pisces 18°38′, in Revati. Here’s what that means…<span class="peek-date">Born 14 March 1994</span></span></a>
+    <a href="#look"><span class="door-word">Look</span><span>through an app</span>
+      <span class="peek peek-look"><span class="shot"><img src="assets/showcase/card-astral.webp?v=4" width="560" height="560" alt="">Astral Journey</span><span class="shot"><img src="assets/showcase/card-sky.webp" width="560" height="560" alt="">Your Sky</span></span></a>
+    <a href="#build"><span class="door-word">Build</span><span>Swift, Python, TypeScript, CLI or MCP</span>
+      <span class="peek peek-code"><span class="peek-rows"><span>sun</span> <b>249.716°</b> <span>Sagittarius</span> <span>moon</span> <b>93.750°</b> <span>Cancer</span> <span>saturn</span> <b>343.893°</b> <span>Pisces</span> </span><span class="peek-date">25 December 2026, 18:00 UT</span></span></a>
+  </nav>
+
+  <section class="band" id="ask" aria-labelledby="ask-title">
+    <div class="container">
+      <div class="pair">
+        <div>
+          <p class="kicker">Ask</p>
+          <h2 id="ask-title">Introduce your AI to the sky</h2>
+          <p class="sub">Use the app you already have. Your AI is good with words, not with knowing where Saturn was the day you were born. Nirayana is.</p>
+          <div class="ways">
+            <div class="way"><h3>AI on the web</h3><div class="copyline"><code>https://mcp.nirayana.org/mcp</code><button type="button" aria-label="Copy the MCP address">Copy</button></div>
+              <p>Paste it into Claude’s <a href="https://claude.ai/customize/connectors">Connectors</a>. No account. We don’t keep your birth details.</p></div>
+            <div class="way wide-only"><h3>AI on your computer</h3><div class="copyline"><code>brew install nirayana/tap/nirayana</code><button type="button" aria-label="Copy the Homebrew command">Copy</button></div>
+              <p>The maths happens on your machine. We couldn’t peek if we wanted to. What you type still goes to whoever makes your AI.</p></div>
+            <p class="phone-only phone-note">On a computer, the maths can happen on your own machine. Either way, what you type goes to whoever makes your AI.</p>
+          </div>
         </div>
-<pre role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><code>import Nirayana
+        <figure class="chat">
+          <ol>
+            <li class="you"><span class="sr">You: </span>Read my birth chart. 14 March 1994, 6:20 am, Pune.</li>
+            <li><span class="sr">Your AI: </span>Looking that up with Nirayana rather than guessing…
+              <div class="facts-row"><span>Rising sign: Aquarius</span><span>Moon: Pisces, in Revati</span><span>Jupiter: retrograde</span></div></li>
+            <li class="wide-only"><span class="sr">Your AI: </span>Your Moon is in Revati, the last of the 27 nakshatras. Want the plain-words reading, or the degrees?</li>
+            <li class="you"><span class="sr">You: </span>Plain words, please. Also, I’m not sure of the time.</li>
+            <li><span class="sr">Your AI: </span>Ask your mum. You’ll get the time, and the whole story.</li>
+          </ol>
+          <figcaption><strong>These positions are real, calculated with Nirayana.</strong> The chat is an example.</figcaption>
+        </figure>
+      </div>
+      <p class="note ai-note">The web version is an early test, and everyone shares one daily limit. If it runs out, press Connect for a free guest pass: one click, no account. Where the planets are is astronomy. What they mean is tradition.</p>
+    </div>
+  </section>
+
+  <section class="band" id="look" aria-labelledby="look-title">
+    <div class="container">
+      <p class="kicker">Look</p>
+      <h2 id="look-title">Two apps, open and start</h2>
+      <p class="sub">Both are built with Nirayana. Nothing to install.</p>
+      <div class="apps">
+        <a class="app" href="https://astral.sidc.ai/"><img src="assets/showcase/look-astral.webp?v=2" width="1440" height="810" loading="lazy" decoding="async" alt="Today’s planetary hours on a round dial in Astral Journey"><div class="app-text"><h3>Astral Journey</h3><p>Birth charts, dasha periods and a guide to each day.</p><span class="go">Try it <span class="arrow" aria-hidden="true">→</span></span></div></a>
+        <a class="app" href="https://sky.sidc.ai/"><img src="assets/showcase/look-sky.webp" width="1440" height="810" loading="lazy" decoding="async" alt="The sky over Houston as Apollo 11 landed, drawn in Your Sky"><div class="app-text"><h3>Your Sky</h3><p>Recreate the sky at a moment that matters, and share it.</p><span class="go">Try it <span class="arrow" aria-hidden="true">→</span></span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="build" aria-labelledby="build-title">
+    <div class="container build">
+      <div>
+        <p class="kicker">Build</p>
+        <h2 id="build-title">One call, five ways in</h2>
+        <p class="sub">Same position everywhere. <span class="wide-only">The output is the library’s own, for 25 December 2026 at 18:00 UT.</span></p>
+        <p class="proof" id="validation"><strong>0.023″</strong>The largest planet and Moon longitude difference from JPL Horizons in our published checks. <a href="https://github.com/nirayana/nirayana/blob/1.2.0/README.md#accuracy-and-validation">Audit it</a>.</p>
+      </div>
+      <div class="phone-only phone-build">
+        <p>Swift, Python, TypeScript, a command-line tool and MCP.</p>
+        <a class="button button-quiet" href="https://github.com/nirayana/nirayana">See the code on GitHub</a>
+      </div>
+      <div class="code wide-only" id="install">
+        <div class="tabs" role="tablist" aria-label="Ways to use Nirayana">
+          <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Libraries</span><button role="tab" id="tab-swift" aria-controls="panel-swift" aria-selected="true" type="button">Swift</button><button role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1" type="button">Python</button><button role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" tabindex="-1" type="button">TypeScript</button></div>
+          <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Tools</span><button role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1" type="button">CLI</button><button role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" type="button">MCP</button></div>
+        </div>
+        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
 
 let eph = try Ephemeris(url: kernelURL)  <span class="c">// de440.bsp</span>
 let t = try Instant(year: 2026, month: 12, day: 25, hour: 18)
@@ -232,8 +253,8 @@ let lahiri = try Ayanamsa(.lahiri, anchorMode: .referenceJ2000)
 let moon = try eph.position(.moon, at: t, zodiac: .sidereal(lahiri))
 
 print(moon.longitude)
-<span class="c">// 93.75002057952327, Karka 3°45′, in Pushya</span></code></pre>
-<pre role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
+<span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
+        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
 
 eph = Ephemeris(kernel_path)  <span class="c"># de440.bsp</span>
 t = Instant.from_calendar(2026, 12, 25, hour=18)
@@ -241,52 +262,45 @@ lahiri = Ayanamsa("lahiri", anchor_mode="reference_j2000")
 moon = eph.position("moon", t, zodiac=Sidereal(lahiri))
 
 print(moon.longitude)
-<span class="c"># 93.75002057952327, Karka 3°45′, in Pushya</span></code></pre>
-<div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" class="soon-panel" hidden>
-  <p>TypeScript arrives in 1.2.0: the same API for browsers and Node, held to the same checks before it ships.</p>
-</div>
+<span class="c"># 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
+        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
+import { openEphemerisSync } from 'nirayana/node';
+
+const eph = openEphemerisSync('de440.bsp');
+const t = Instant.fromCalendar(2026, 12, 25, 18);
+const lahiri = new Ayanamsa('lahiri', { anchorMode: 'reference_j2000' });
+const moon = eph.position('moon', t, { zodiac: lahiri });
+
+console.log(moon.longitude);
+<span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre></div>
+        <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden><div class="copyline"><code>brew install nirayana/tap/nirayana</code><button type="button" aria-label="Copy the Homebrew command">Copy</button></div><pre><code>$ nirayana fetch-data
+<span class="c"># 33 MB from NASA JPL, checked before use</span>
+
+$ nirayana positions --date 2026-12-25 --time 18:00 \
+    --ayanamsa lahiri | grep moon
+<span class="c">moon  93.749853  03°44'59&quot; Cancer  2.051496  0.00239686  15.096733</span></code></pre><p class="data-note">Runs on your machine.</p></div>
+        <div role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden><div class="copyline"><code>https://mcp.nirayana.org/mcp</code><button type="button" aria-label="Copy the MCP address">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "nirayana": { "url": "https://mcp.nirayana.org/mcp" }
+  }
+}</code></pre><p class="data-note">In Claude: Connectors, +, Add custom connector. Any AI that takes an MCP address can use it. No account.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="validation" aria-labelledby="validation-title">
-    <div class="container wrap">
-      <h2 id="validation-title">Validation</h2>
-      <p class="lede">Every row below ships in the repository, and the check runs offline. Each figure is the worst case across the published rows.</p>
-      <table class="checks">
-        <thead><tr><th scope="col">What</th><th scope="col">Checked against</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Worst difference</th></tr></thead>
-        <tbody>
-          <tr><td>Planet and Moon positions</td><td>JPL Horizons</td><td class="num">683</td><td class="num">0.023″ in longitude</td></tr>
-          <tr><td>Ephemeris file reading</td><td>JPL testpo.440</td><td class="num">412</td><td class="num">4.4 × 10⁻¹⁶ au</td></tr>
-          <tr><td>Sidereal time</td><td>ERFA and JPL Horizons</td><td class="num">580</td><td class="num">0.000024 s</td></tr>
-          <tr><td>Ascendant and MC</td><td>JPL Horizons</td><td class="num">324</td><td class="num">0.00043″</td></tr>
-          <tr><td>Sunrise and sunset</td><td>JPL Horizons</td><td class="num">192</td><td class="num">0.03 s</td></tr>
-          <tr><td>Solar and lunar eclipses</td><td>NASA Five Millennium Canon</td><td class="num">604</td><td class="num">types exact; 0.6 s solar, 15.4 s lunar</td></tr>
-          <tr><td>Calendar conversion</td><td>JPL Horizons</td><td class="num">12</td><td class="num">exact</td></tr>
-        </tbody>
-        <tfoot><tr><td>10 files</td><td></td><td class="num">2,807</td><td class="num">0 failures</td></tr></tfoot>
-      </table>
-      <pre class="command"><code>python tools/release_gate.py --kernel-name de440.bsp</code></pre>
-      <div class="facts">
-        <p>Written clean-room from public specifications. The source of every model is recorded in <a href="https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md">docs/PROVENANCE.md</a>.</p>
-        <p>Deliberately narrow: no asteroids, no fixed stars, one house system (whole sign). A date outside the kernel raises an error and returns no position.</p>
+  <section class="band about" id="about" aria-labelledby="ayana-title">
+    <div class="ayana container" data-moment="letters-assemble" data-moment-opts='{"spread":1.15,"from":1.05,"to":0.38}' aria-labelledby="ayana-title">
+      <p class="kicker">The name</p>
+      <h2 id="ayana-title" class="mo-la__type"><span class="kinetic-small">Measure from the</span> <span class="kinetic-star">stars</span></h2>
+      <div class="kinetic-orbit" aria-hidden="true"><span></span></div>
+      <div class="ayana-detail">
+        <div class="ayana-copy">
+          <p class="mo-la__sub">Nir-ayana, <span class="deva" lang="sa">निर् + अयन</span>, means “without the drift.” The spring equinox slides backwards through the stars by about 50″ a year.</p>
+          <p>Tropical astrology measures from the equinox. Sidereal astrology measures from the stars. Switch <a href="#top">the wheel</a> to Tropical and the signs slide back to the equinox; the nakshatras stay fixed to the stars.</p>
+          <p class="note wide-only">This page uses the library’s Lahiri compatibility anchor, fitted at J2000. Nirayana labels the anchor as fitted; published ayanamsa values are separate.</p>
+        </div>
+        <p class="figure"><span id="ayanamsa">24°14′</span><span class="figure-caption">between the two zodiacs on this date</span></p>
       </div>
-    </div>
-  </section>
-
-  <section class="band" id="install" aria-labelledby="install-title">
-    <div class="container wrap">
-      <h2 id="install-title">Install</h2>
-      <dl class="install">
-        <dt>Swift</dt>
-        <dd><pre><code>.package(url: "https://github.com/nirayana/nirayana.git", from: "1.1.2")</code></pre></dd>
-        <dt>Python</dt>
-        <dd><pre><code>pip install 'git+https://github.com/nirayana/nirayana.git@1.1.2#subdirectory=python'</code></pre></dd>
-        <dt>Kernel</dt>
-        <dd><pre><code>python3 tools/fetch_de440.py de440.bsp</code></pre><p>Run from a source checkout. It checks the file’s size and SHA-256; the kernel is never bundled.</p></dd>
-        <dt>TypeScript</dt>
-        <dd><p class="soon-line">Coming soon, in 1.2.0.</p></dd>
-      </dl>
     </div>
   </section>
 </main>
@@ -296,14 +310,14 @@ print(moon.longitude)
   <div class="wrap">
   <div class="footer-close">
     <div>
-      <h2>Build with Nirayana</h2>
-      <p>Swift and Python, checked against published sources.</p>
+      <h2>The sky’s open</h2>
+      <p>Take it, build with it, tell us what breaks.</p>
     </div>
-    <a class="button big" href="https://github.com/nirayana/nirayana">Get Nirayana on GitHub</a>
+    <a class="button big" href="https://github.com/nirayana/nirayana">Get it on GitHub</a>
   </div>
   <div class="footer-word" aria-hidden="true">Nirayana</div>
   <div class="footer-meta">
-    <span>Nirayana · MIT licence</span>
+    <span>MIT licence</span>
     <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
   </div>
   </div>

@@ -214,7 +214,8 @@ p { margin-bottom: 1em; text-wrap: pretty; }
 }
 .step.is-active { opacity: 1; }
 .step[data-step="hero"] { grid-row: 1; justify-content: flex-start; }
-.step[data-step="positions"] { grid-row: 2; }
+/* The extra space holds the wheel still until the table has been read. */
+.step[data-step="positions"] { grid-row: 2; padding-bottom: calc(64px + 24svh); }
 .step[data-step="ayana"] {
   width: 100%;
   min-height: 100svh;
@@ -417,6 +418,17 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: v
 #ayanamsa { display: block; color: var(--accent-text); font: 500 clamp(44px, 5vw, 72px)/1 var(--mono); letter-spacing: -0.03em; }
 .figure-caption { display: block; max-width: 24ch; margin-top: 12px; color: var(--muted); font: 14px/1.4 var(--mono); }
 
+/* Three ways in */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100% - 2 * var(--gutter), 1280px); margin: 0 auto; border-top: 1px solid var(--line-strong); }
+.doors a { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 16px 36px 0; color: var(--muted); font-size: 20px; }
+.doors a::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); transition: left 420ms var(--ease-out); }
+.doors a:hover::before, .doors a:focus-visible::before { left: calc(100% - 25px); }
+.door-word { color: var(--ink); font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; transition: color 150ms ease; }
+.doors a:hover .door-word { color: var(--accent-text); }
+.prelaunch .doors, .card .doors { display: none; }
+#install { margin-top: clamp(56px, 6vw, 88px); }
+#install .showcase-ideas { margin-top: 40px; }
+
 /* Code, validation and install */
 .step, .band { scroll-margin-top: var(--nav-h); }
 .band { padding: clamp(96px, 10vw, 144px) var(--gutter); }
@@ -610,6 +622,12 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 .launch-agent-panel textarea { display: block; width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg-raised); color: var(--ink); font: 13px/1.5 var(--sans); }
 .launch-agent-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
 .launch-agent-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.install-agent > summary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.install-agent > summary:hover { background: var(--accent-hover); }
+.button-quiet { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+.button-quiet:hover { background: var(--bg-raised); }
+#ask dd a, .audit-note a { text-decoration: underline; text-underline-offset: 3px; }
+.ai-note { max-width: 62ch; margin: 40px 0 0; }
 .launch-copy-status { margin: 0; color: var(--muted); font-size: 13px; }
 .launch-copy-status:not(:empty) { margin-top: 6px; }
 @media (max-width: 520px) {
@@ -641,7 +659,7 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
   .instrument { grid-column: 1; grid-row: 2; position: relative; height: auto; padding: 16px 0 48px; }
   .instrument-frame { height: auto; min-height: 0; max-height: none; }
   #wheel { width: 100%; height: auto; aspect-ratio: 1; }
-  .step[data-step="positions"] { grid-row: 3; }
+  .step[data-step="positions"] { grid-row: 3; padding-bottom: 56px; }
   .step[data-step="ayana"] { min-height: auto; padding: 96px 0 72px; }
   .ayana-detail { grid-template-columns: 1fr; align-items: start; }
   .split { grid-template-columns: 1fr; }
@@ -661,6 +679,14 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
   .install { grid-template-columns: 1fr; gap: 8px; }
   .install dd { margin-bottom: 20px; }
 }
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; border-top: 0; }
+  .doors a { border-top: 1px solid var(--line-strong); padding: 24px 12px 32px 0; }
+}
+@media (max-width: 350px) {
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: 13px; }
+}
 @media (max-width: 700px) {
   .checks th:nth-child(2), .checks td:nth-child(2) { display: none; }
 }
@@ -669,7 +695,8 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
   .category { font-size: 30px; }
   .hero-title .deva { font-size: clamp(24px, 7.5vw, 32px); }
   .lead { font-size: 18px; }
-  .actions { align-items: stretch; flex-direction: column; }
+  .actions { align-items: stretch; flex-direction: column; flex-wrap: nowrap; }
+  .actions .launch-agent[open] { flex: none; }
   .actions .button, .actions .textlink { width: 100%; }
   .actions .textlink { text-align: center; }
   .instrument-frame { padding: 12px; }

@@ -494,10 +494,11 @@ function startCountdown() {
   }
 }
 
-function wireLaunchPrompt() {
-  const button = document.getElementById("copy-launch-prompt");
-  const prompt = document.getElementById("launch-prompt");
-  const status = document.getElementById("launch-copy-status");
+function wirePrompt(name) {
+  const button = document.getElementById(`copy-${name}-prompt`);
+  const prompt = document.getElementById(`${name}-prompt`);
+  const status = document.getElementById(`${name}-copy-status`);
+  if (!button) return;
   button.hidden = false;
   button.addEventListener("click", async () => {
     try {
@@ -631,8 +632,9 @@ async function main() {
   if (new URLSearchParams(location.search).has("card")) document.documentElement.classList.add("card");
   if (document.documentElement.classList.contains("prelaunch")) {
     startCountdown();
-    wireLaunchPrompt();
+    wirePrompt("launch");
   }
+  wirePrompt("install");
   for (const id of ["wheel", "readout", "play", "speed", "when", "now", "scrub", "panchang", "ayanamsa"]) {
     ui[id] = document.getElementById(id);
   }
