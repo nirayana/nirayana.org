@@ -18,5 +18,6 @@ The first public release is 1.2.0. Planetary calculations that require JPL data 
 
 ## Live examples
 
+- [Playground](https://nirayana.org/playground/): Pick a date, time and place, and see the sky and the same moment in code.
 - [Astral Journey](https://astral.sidc.ai/): A sidereal birth chart app using AstralEngine powered by Nirayana.
 - [Your Sky](https://sky.sidc.ai/): An interactive sky wheel with shareable moments.

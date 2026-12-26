@@ -37,7 +37,13 @@
       sync();
     };
     if (!reduced.matches && typeof document.startViewTransition === "function") {
-      document.startViewTransition(update);
+      // The ripple starts at the button and ends past the farthest corner.
+      const box = toggle.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      root.style.setProperty("--ripple-x", `${x}px`);
+      root.style.setProperty("--ripple-y", `${y}px`);
+      root.style.setProperty("--ripple-end", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 160}px`);
+      document.startViewTransition(update).ready.catch(() => { /* A resize can cut the ripple short. The theme still changes. */ });
     } else {
       update();
     }
