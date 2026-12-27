@@ -300,6 +300,7 @@
 .is-claude { color: #d97757; }
 .button-ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 [data-chatgpt] { cursor: pointer; }
+[data-chatgpt][aria-disabled] { cursor: default; opacity: .55; }
 .button:active { transform: scale(0.97); }
 .hero-actions { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; }
 .hero-actions .button { gap: 10px; padding-inline: 12px; font-size: 15px; white-space: nowrap; }

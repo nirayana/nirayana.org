@@ -173,6 +173,8 @@ if (CHATGPT) for (const link of document.querySelectorAll("[data-chatgpt]")) {
   if (link.hasAttribute("aria-label")) link.setAttribute("aria-label", "Nirayana for ChatGPT, opens in a new tab");
   link.removeAttribute("aria-disabled");
   link.removeAttribute("role");
+  const label = link.querySelector("[data-chatgpt-label]");
+  if (label) label.textContent = "Add to ChatGPT";
 }
 
 // The set-up prompt: a panel under its button, over the page, so nothing moves.
