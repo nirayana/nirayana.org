@@ -620,6 +620,12 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 .try .logo { width: 18px; height: 18px; flex: none; margin-right: 8px; fill: currentColor; }
 .try-soon, .try-soon:hover { background: transparent; color: var(--muted); border: 1px dashed var(--line-strong); cursor: default; transform: none; }
 .try-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.get { max-width: 416px; margin: 4px 0 20px; }
+.get dl { margin: 0; }
+.get dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.get dt { color: var(--muted); font-size: 14px; }
+.get dd { margin: 0; }
+.get code { font: 13px/1.5 var(--mono); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 .launch-actions .try-quiet { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
 .launch-actions .try-quiet:hover { background: var(--bg-raised); }
 @media (max-width: 520px) {
