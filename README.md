@@ -33,4 +33,8 @@ node tools/playground/build.mjs /path/to/nirayana/mcp/server
 python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
 
+## Opening on 4 January 2027
+
+`main` shows a countdown until then. `.github/workflows/open.yml` moves `main` to the `launch` branch, which holds the full site, at 18:00 UTC.
+
 MIT licence. City data is CC BY 4.0, from GeoNames. ERFA routines are BSD-3-Clause.
