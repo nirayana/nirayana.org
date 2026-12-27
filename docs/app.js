@@ -522,6 +522,29 @@ function wireLaunchPrompt() {
   });
 }
 
+function wireCopyButtons() {
+  const status = document.getElementById("copy-status");
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      let word = "Copied";
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+      } catch {
+        getSelection().selectAllChildren(button.previousElementSibling);
+        word = "Selected";
+      }
+      button.textContent = status.textContent = word;
+      button.classList.add("is-copied");
+      clearTimeout(button.timer);
+      button.timer = setTimeout(() => {
+        button.textContent = "Copy";
+        status.textContent = "";
+        button.classList.remove("is-copied");
+      }, 1800);
+    });
+  }
+}
+
 // ---------- controls ----------
 function setTime(jd, fromUser = true) {
   state.jd = Math.max(data.jd0, Math.min(data.jd0 + data.total - 1, jd));
@@ -643,6 +666,7 @@ async function main() {
   if (document.documentElement.classList.contains("prelaunch")) {
     startCountdown();
     wireLaunchPrompt();
+    wireCopyButtons();
   }
   for (const id of ["wheel", "readout", "play", "speed", "when", "now", "scrub", "panchang", "ayanamsa"]) {
     ui[id] = document.getElementById(id);
