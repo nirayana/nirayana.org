@@ -31,6 +31,10 @@ jobs:
           if [ "$state" != ahead ]; then echo "::error::launch is $state of main, not ahead of it"; exit 1; fi
           if [ "$REHEARSAL" = true ]; then
             echo "Rehearsal: would move main from $live to $target."
+            # Make the same move on a throwaway branch, then remove it.
+            gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/rehearsal -f sha="$live" -q .object.sha
+            gh api -X PATCH "repos/$REPO/git/refs/heads/rehearsal" -f sha="$target" -F force=false -q '"Moved to " + .object.sha'
+            gh api -X DELETE "repos/$REPO/git/refs/heads/rehearsal"
             target=$live
           else
             wait=$(( $(date -d "$OPENS" +%s) - $(date +%s) ))
