@@ -612,6 +612,16 @@ pre { margin: 0; overflow-x: auto; font: 14px/1.7 var(--mono); }
 .launch-agent-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .launch-copy-status { margin: 0; color: var(--muted); font-size: 13px; }
 .launch-copy-status:not(:empty) { margin-top: 6px; }
+/* Alpha: use it in a chat app before the release */
+.try { max-width: 416px; margin: 0 0 20px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.try-title { margin: 0 0 10px; font-weight: 500; }
+.try-apps { display: flex; flex-wrap: wrap; gap: 8px; }
+.try-apps .button { padding: 0 15px; }
+.try .logo { width: 18px; height: 18px; flex: none; margin-right: 8px; fill: currentColor; }
+.try-soon, .try-soon:hover { background: transparent; color: var(--muted); border: 1px dashed var(--line-strong); cursor: default; transform: none; }
+.try-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.launch-actions .try-quiet { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+.launch-actions .try-quiet:hover { background: var(--bg-raised); }
 @media (max-width: 520px) {
   .countdown { --flip-h: 62px; --flip-font: 35px; }
 }
