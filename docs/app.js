@@ -468,6 +468,16 @@ function setFlap(unit, next) {
   }, 360);
 }
 
+/** Once the time is up, look for the full site every 20 seconds and move to it by itself. */
+function waitForSite() {
+  setInterval(async () => {
+    try {
+      const page = await (await fetch(`./?open=${Date.now()}`, { cache: "no-store" })).text();
+      if (page.includes("<html") && !/<html[^>]*prelaunch/.test(page)) location.replace(`./?open=${Date.now()}`);
+    } catch { /* Offline or between versions: look again. */ }
+  }, 20_000);
+}
+
 function startCountdown() {
   const box = document.getElementById("countdown");
   const text = document.getElementById("countdown-text");
@@ -483,7 +493,8 @@ function startCountdown() {
     text.textContent = values.map((value, index) => `${value} ${labels[index]}${value === 1 ? "" : "s"}`).join(", ");
     if (remaining > 0) return;
     box.classList.add("is-due");
-    document.querySelector(".opens").textContent = "Launch checks in progress";
+    document.querySelector(".opens").textContent = "Opening now";
+    waitForSite();
   }
   tick();
   if (Date.now() < RELEASE_MS) {

@@ -1,0 +1,49 @@
+# Opens the full site at 18:00 UTC on 4 January 2027 by moving main to the `launch` branch.
+# Early runs wait for the exact time; later ones are a safety net. Run it by hand to rehearse: that never opens the site.
+name: Open the site
+on:
+  schedule:
+    - cron: '7,22,37,52 17 4 1 *'
+    - cron: '3,13,23,33,43,53 18-23 4 1 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: open-site
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OPENS: '2027-01-04T18:00:00Z'
+      REHEARSAL: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Open the site
+        run: |
+          set -euo pipefail
+          target=$(gh api "repos/$REPO/git/ref/heads/launch" -q .object.sha)
+          live=$(gh api "repos/$REPO/git/ref/heads/main" -q .object.sha)
+          if [ "$target" = "$live" ]; then echo "Already open."; exit 0; fi
+          state=$(gh api "repos/$REPO/compare/$live...$target" -q .status)
+          if [ "$state" != ahead ]; then echo "::error::launch is $state of main, not ahead of it"; exit 1; fi
+          if [ "$REHEARSAL" = true ]; then
+            echo "Rehearsal: would move main from $live to $target."
+            target=$live
+          else
+            wait=$(( $(date -d "$OPENS" +%s) - $(date +%s) ))
+            if [ "$wait" -gt 4200 ]; then echo "Too early."; exit 0; fi
+            if [ "$wait" -gt 0 ]; then echo "Waiting $wait seconds."; sleep "$wait"; fi
+          fi
+          gh api -X PATCH "repos/$REPO/git/refs/heads/main" -f sha="$target" -F force=false -q .object.sha
+          # A push made with this token does not start a Pages build, so ask for one.
+          gh api -X POST "repos/$REPO/pages/builds" -q .status
+          for _ in $(seq 60); do
+            sleep 10
+            build=$(gh api "repos/$REPO/pages/builds/latest" -q '.status + " " + .commit')
+            echo "$build"
+            if [ "$build" = "built $target" ]; then exit 0; fi
+          done
+          echo "::error::the Pages build did not finish"; exit 1

@@ -23,4 +23,8 @@ There is one file per decade: 8 bodies plus the ayanamsa, stored as little-endia
 python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
 
+## Opening on 4 January 2027
+
+`main` shows a countdown until then. `.github/workflows/open.yml` moves `main` to the `launch` branch, which holds the full site, at 18:00 UTC.
+
 MIT licence.
