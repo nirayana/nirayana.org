@@ -10,7 +10,7 @@ The pages load nothing from other sites and need no build step to serve.
 
 ```sh
 cd tools/ephemeris-data
-swift build -c release            # uses the published nirayana 1.1.2
+swift build -c release            # uses the historical data-generator pin (1.1.2)
 # or: NIRAYANA_PATH=/path/to/nirayana swift build -c release
 .build/release/ephemeris-data /path/to/de440.bsp ../../docs/data
 ```
@@ -33,8 +33,8 @@ node tools/playground/build.mjs /path/to/nirayana/mcp/server
 python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
 
-## Opening on 4 January 2027
+## Published
 
-`main` shows a countdown until then. `.github/workflows/open.yml` moves `main` to the `launch` branch, which holds the full site, at 18:00 UTC.
+Nirayana 1.2.0 launched on 27 December 2026. The full website is published from `main` immediately; no countdown or scheduled opening is needed. The historical data-generator pin above is not the public installation version. The current library installation is [v1.2.0](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install) for Swift, Python and TypeScript.
 
 MIT licence. City data is CC BY 4.0, from GeoNames. ERFA routines are BSD-3-Clause.

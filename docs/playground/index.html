@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../page.css?v=14">
 <link rel="stylesheet" href="playground.css?v=6">
 <script src="../theme.js?v=3" defer></script>
-<script src="../app.js?v=12" defer></script>
+<script src="../app.js?v=13" defer></script>
 <script src="playground.js?v=5" type="module"></script>
 </head>
 <body>
@@ -115,7 +115,7 @@
           <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Tools</span><button role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1" type="button">CLI</button><button role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" type="button">MCP</button></div>
         </div>
         <div class="panels">
-        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
+        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
 
 let eph = try Ephemeris(url: kernelURL)  <span class="c">// de440.bsp</span>
 let t = try Instant(year: 2026, month: 12, day: 25, hour: 18)
@@ -124,7 +124,7 @@ let moon = try eph.position(.moon, at: t, zodiac: .sidereal(lahiri))
 
 print(moon.longitude)
 <span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
+        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana==1.2.0</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
 
 eph = Ephemeris(kernel_path)  <span class="c"># de440.bsp</span>
 t = Instant.from_calendar(2026, 12, 25, hour=18)
@@ -133,7 +133,7 @@ moon = eph.position("moon", t, zodiac=Sidereal(lahiri))
 
 print(moon.longitude)
 <span class="c"># 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
+        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana@1.2.0</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
 import { openEphemerisSync } from 'nirayana/node';
 
 const eph = openEphemerisSync('de440.bsp');
@@ -172,7 +172,7 @@ $ nirayana positions --date 2026-12-25 --time 18:00 \
   </div>
   <div class="footer-word" aria-hidden="true">Nirayana</div>
   <div class="footer-meta">
-    <span>MIT licence · v1.2.0</span>
+    <span>MIT licence · v1.2.0 · Released 27 December 2026</span>
     <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
     <span>Cities from <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </div>

@@ -25,7 +25,8 @@
     "Python",
     "TypeScript"
   ],
-  "version": "1.2.0"
+  "version": "1.2.0",
+  "datePublished": "2026-12-27"
 }
 </script>
 <meta property="og:type" content="website">
@@ -61,7 +62,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <script src="theme.js?v=3" defer></script>
-<script src="page.js?v=11" defer></script>
+<script src="page.js?v=12" defer></script>
 </head>
 <body class="opt-a">
 <svg class="sprite" width="0" height="0" aria-hidden="true"><defs>
@@ -170,7 +171,7 @@
         <li>
           <span class="route-mark"><svg class="logo" aria-hidden="true"><use href="#i-plug"/></svg></span>
           <h3>Any other AI app</h3>
-          <p>Give it this address.</p>
+          <p>Connect to the hosted MCP with this address.</p>
           <div class="route-do"><div class="copyline"><code>https://mcp.nirayana.org/mcp</code><button type="button" aria-label="Copy the address for other AI apps">Copy</button></div></div>
         </li>
         <li>
@@ -180,7 +181,7 @@
           <div class="route-do"><div class="copyline"><code>brew install nirayana/tap/nirayana</code><button type="button" aria-label="Copy the Homebrew command">Copy</button></div></div>
         </li>
       </ul>
-      <p class="note ai-note">Free, with a daily limit. No account. We don’t keep your birth details. Where the planets are is astronomy. What they mean is tradition.</p>
+      <p class="note ai-note"><strong>Hosted MCP is free, with one daily request limit shared by everyone.</strong> If the limit is reached, try again after midnight UTC, or run the <a href="#build">local CLI or libraries</a> without the hosted quota. No account. We don’t keep your birth details. Where the planets are is astronomy. What they mean is tradition.</p>
     </div>
   </section>
 
@@ -205,7 +206,7 @@
         <p class="proof" id="validation"><strong>0.023″</strong>The largest planet and Moon longitude difference from JPL Horizons in our published checks. <a href="https://github.com/nirayana/nirayana/blob/1.2.0/README.md#accuracy-and-validation">Audit it</a>.</p>
       </div>
       <div class="phone-only phone-build">
-        <p>Swift, Python, TypeScript, a command-line tool and MCP.</p>
+        <p>Available now: Swift, Python and TypeScript 1.2.0, plus a command-line tool and MCP.</p>
         <a class="button button-quiet" href="https://github.com/nirayana/nirayana">See the code on GitHub</a>
       </div>
       <div class="code wide-only" id="install">
@@ -214,7 +215,7 @@
           <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Tools</span><button role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1" type="button">CLI</button><button role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" type="button">MCP</button></div>
         </div>
         <div class="panels">
-        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", from: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
+        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
 
 let eph = try Ephemeris(url: kernelURL)  <span class="c">// de440.bsp</span>
 let t = try Instant(year: 2026, month: 12, day: 25, hour: 18)
@@ -223,7 +224,7 @@ let moon = try eph.position(.moon, at: t, zodiac: .sidereal(lahiri))
 
 print(moon.longitude)
 <span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
+        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana==1.2.0</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
 
 eph = Ephemeris(kernel_path)  <span class="c"># de440.bsp</span>
 t = Instant.from_calendar(2026, 12, 25, hour=18)
@@ -232,7 +233,7 @@ moon = eph.position("moon", t, zodiac=Sidereal(lahiri))
 
 print(moon.longitude)
 <span class="c"># 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
+        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana@1.2.0</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
 import { openEphemerisSync } from 'nirayana/node';
 
 const eph = openEphemerisSync('de440.bsp');
@@ -271,7 +272,7 @@ $ nirayana positions --date 2026-12-25 --time 18:00 \
   </div>
   <div class="footer-word" aria-hidden="true">Nirayana</div>
   <div class="footer-meta">
-    <span>MIT licence · v1.2.0</span>
+    <span>MIT licence · v1.2.0 · Released 27 December 2026</span>
     <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
   </div>
   </div>
