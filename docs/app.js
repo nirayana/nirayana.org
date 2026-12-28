@@ -509,8 +509,13 @@ function wireLaunchPrompt() {
   const button = document.getElementById("copy-launch-prompt");
   const prompt = document.getElementById("launch-prompt");
   const status = document.getElementById("launch-copy-status");
+  const panel = prompt.closest("details");
+  const fill = () => { prompt.value = "Create a one-time scheduled task for 4 January 2027 at 18:00 UTC (10:00 PT and 23:30 IST) to remind me that Nirayana 1.2.0 is launching. Include https://nirayana.org/ in the task. Confirm the reminder time in my local timezone before saving it. If scheduled tasks are not available in this chat or plan, tell me and give me the reminder details to add manually."; };
+  panel.addEventListener("toggle", () => { if (panel.open) fill(); });
+  if (panel.open) fill();
   button.hidden = false;
   button.addEventListener("click", async () => {
+    fill();
     try {
       await navigator.clipboard.writeText(prompt.value);
       status.textContent = "Copied. Open an agent and paste the prompt.";
