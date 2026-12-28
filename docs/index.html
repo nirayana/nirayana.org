@@ -61,7 +61,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <script src="theme.js?v=3" defer></script>
-<script src="page.js?v=10" defer></script>
+<script src="page.js?v=11" defer></script>
 </head>
 <body class="opt-a">
 <svg class="sprite" width="0" height="0" aria-hidden="true"><defs>
@@ -111,16 +111,8 @@
           <a class="button big button-ink" data-chatgpt role="link" aria-disabled="true" title="ChatGPT: coming soon"><svg class="logo" aria-hidden="true"><use href="#i-chatgpt"/></svg><span data-chatgpt-label>ChatGPT soon</span></a>
           <button class="button big button-quiet agent-open" id="agent-open" type="button" aria-expanded="false" aria-controls="agent-panel"><svg class="logo" aria-hidden="true"><use href="#i-agent"/></svg>Build with your agent<i class="chevron" aria-hidden="true"></i></button>
           <div class="agent-panel" id="agent-panel" hidden>
-            <label for="install-prompt">Paste this into Claude Code, Codex, Cursor or any other agent.</label>
-            <textarea id="install-prompt" readonly spellcheck="false">Set up Nirayana for me, so you can look up where the planets were instead of guessing, and we can build with it.
-
-1. Start on this computer, with the command-line tool. The calculation then stays here. If you can run commands, check for it with "nirayana --version" and update it if it is old. If it is missing, run "brew install nirayana/tap/nirayana", then "nirayana fetch-data" to get 33 MB of planet data from NASA JPL.
-2. If we are inside a code project, add the library to it too: "npm install nirayana" for TypeScript, "pip install nirayana" for Python, or the Swift package https://github.com/nirayana/nirayana.git from 1.2.0. The guide is at https://github.com/nirayana/nirayana.
-3. Only if you can't install anything here, add this MCP server instead: https://mcp.nirayana.org/mcp. It needs no account. Dates, times and places I ask about will be sent there for the calculation. If you can't add it yourself, tell me where to click.
-4. Test it. On 25 December 2026 at 18:00 UTC, in the Lahiri sidereal zodiac, the Sun is at 9°42'56" Sagittarius. If you get anything else, stop and tell me.
-5. Tell me what you installed. Then ask me what I want to make.
-
-Every route uses the same NASA data and gives the same positions. Install nothing else, and never estimate a position yourself.</textarea>
+            <label for="install-prompt">Optional setup text to copy into Claude Code, Codex, Cursor or another agent.</label>
+            <textarea id="install-prompt" readonly spellcheck="false"></textarea>
             <div class="agent-foot"><button class="button copy-prompt" type="button" aria-live="polite">Copy prompt</button><p>It installs on your computer first. MCP is the backup.</p></div>
           </div>
         </div>

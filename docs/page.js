@@ -179,10 +179,13 @@ if (CHATGPT) for (const link of document.querySelectorAll("[data-chatgpt]")) {
 
 // The set-up prompt: a panel under its button, over the page, so nothing moves.
 const agentButton = document.getElementById("agent-open"), agentPanel = document.getElementById("agent-panel");
+const installPrompt = document.getElementById("install-prompt");
+const fillInstallPrompt = () => { installPrompt.value = "Set up Nirayana for me, so you can look up where the planets were instead of guessing, and we can build with it.\n\n1. Start on this computer, with the command-line tool. The calculation then stays here. If you can run commands, check for it with \"nirayana --version\" and update it if it is old. If it is missing, run \"brew install nirayana/tap/nirayana\", then \"nirayana fetch-data\" to get 33 MB of planet data from NASA JPL.\n2. If we are inside a code project, add the library to it too: \"npm install nirayana\" for TypeScript, \"pip install nirayana\" for Python, or the Swift package https://github.com/nirayana/nirayana.git from 1.2.0. The guide is at https://github.com/nirayana/nirayana.\n3. Only if you can't install anything here, add this MCP server instead: https://mcp.nirayana.org/mcp. It needs no account. Dates, times and places I ask about will be sent there for the calculation. If you can't add it yourself, tell me where to click.\n4. Test it. On 25 December 2026 at 18:00 UTC, in the Lahiri sidereal zodiac, the Sun is at 9°42'56\" Sagittarius. If you get anything else, stop and tell me.\n5. Tell me what you installed. Then ask me what I want to make.\n\nEvery route uses the same NASA data and gives the same positions. Install nothing else, and never estimate a position yourself."; };
 if (agentButton) {
   const show = (open) => {
     agentPanel.hidden = !open;
     agentButton.setAttribute("aria-expanded", String(open));
+    if (open) fillInstallPrompt();
     if (open) agentPanel.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   agentButton.addEventListener("click", () => show(agentPanel.hidden));
@@ -195,7 +198,8 @@ if (agentButton) {
   });
 }
 for (const button of document.querySelectorAll(".copy-prompt")) button.addEventListener("click", async () => {
-  const prompt = document.getElementById("install-prompt");
+  const prompt = installPrompt;
+  fillInstallPrompt();
   try {
     await navigator.clipboard.writeText(prompt.value);
     button.textContent = "Copied";
