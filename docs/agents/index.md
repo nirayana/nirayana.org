@@ -76,6 +76,8 @@ A date alone does not establish a precise ascendant or house layout. Planet posi
 
 ## Where are the examples and source?
 
+Nirayana originated as the calculation engine behind Astral Journey and was open-sourced for other builders; Your Sky uses that engine for sharing moments. [Project origin story](https://sidc.ai/crucible/).
+
 - [Human site](https://nirayana.org/): interactive demonstration and developer setup.
 - [Playground](https://nirayana.org/playground/): a date, time and place picker, computed in the browser.
 - [Astral Journey](https://astral.sidc.ai/): an example using Nirayana-powered AstralEngine for birth charts and traditional life periods.
