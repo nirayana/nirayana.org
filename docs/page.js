@@ -29,15 +29,14 @@ if (demo) {
     { view: "life", ask: "Which chapter of my life am I in?",
       reply: "Tradition gives these years to the Sun, until 2028. The twenty before them belonged to Venus. What changed for you around 2022?" },
   ];
-  const TYPE = 28, SEND = 350, THINK = 500, TOOL = 1300, DRAW = 3000, SPEAK = 4300, WORD = 75, STAY = 5200;
+  const TOOL = 350, DRAW = 850, SPEAK = 1500, WORD = 75, STAY = 5200;
   for (const scene of SCENES) {
-    scene.sent = scene.ask.length * TYPE + SEND;
     scene.words = scene.reply.split(" ");
-    scene.length = scene.sent + SPEAK + scene.words.length * WORD + STAY;
+    scene.length = SPEAK + scene.words.length * WORD + STAY;
   }
   const at = (id) => document.getElementById(id);
-  const canvas = at("demo-canvas"), chat = at("demo-chat"), you = at("demo-you"), tool = at("demo-tool"), reply = at("demo-reply");
-  const typed = at("demo-typed"), play = at("demo-play"), sendMark = demo.querySelector(".demo-send"), picks = [...document.querySelectorAll(".demo-pick")];
+  const canvas = at("demo-canvas"), chat = at("demo-chat"), you = at("demo-you"), reply = at("demo-reply");
+  const play = at("demo-play"), picks = [...document.querySelectorAll(".demo-pick")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let index = 0, clock = 0, playing = !calm, seen = false, ready = false, last = 0, down = false, marked = false;
 
@@ -66,6 +65,7 @@ if (demo) {
         @media (max-width: 560px) { :root { --room: calc(100vh - 246px); } #views { display: none; } .domes figure { flex-basis: calc(var(--room) - 28px); } }`;
       page.head.append(fit);
       for (const type of ["pointerdown", "keydown"]) page.addEventListener(type, () => setPlaying(false));
+      await example; // Do not begin the reveal until both the canvas and its example are ready.
       ready = true;
       start(index, calm);
     } else if (method === "tools/call") {
@@ -108,18 +108,9 @@ if (demo) {
   }
 
   function draw() {
-    const scene = SCENES[index], since = clock - scene.sent, sent = since >= 0;
-    const letters = Math.min(scene.ask.length, Math.floor(clock / TYPE));
-    const typing = !sent && letters > 0;
-    const text = typing ? scene.ask.slice(0, letters) : "Ask anything";
-    if (typed.textContent !== text) typed.textContent = text;
-    typed.classList.toggle("is-empty", !typing);
-    typed.classList.toggle("is-typing", typing);
-    sendMark.classList.toggle("is-ready", typing);
-    sendMark.classList.toggle("is-sent", typing && letters === scene.ask.length && since > -140);
-    you.classList.toggle("is-in", sent);
-    tool.classList.toggle("is-in", since >= THINK);
-    demo.classList.toggle("is-working", since >= THINK && since < DRAW);
+    const scene = SCENES[index], since = clock;
+    // Begin with the question already sent. Keep the response and chart reveal animated.
+    demo.classList.toggle("is-working", since < DRAW);
     const status = since < TOOL ? "Thinking" : since < DRAW ? "Using Nirayana" : "Used Nirayana";
     if (at("demo-status").textContent !== status) at("demo-status").textContent = status;
     const drawn = since >= DRAW;
