@@ -52,6 +52,20 @@ Compatible AI clients can use Nirayana for calculation. The [hosted MCP endpoint
 
 Local calculations can stay on the chosen machine once the kernel has been downloaded. A hosted MCP calculation sends the necessary time and place parameters to the service. A chat provider may separately process chat text according to its own terms. This reference requires no profile, sign-in or personal input.
 
+## Which MCP tools are available?
+
+The hosted MCP server exposes seven model-facing read-only calculation tools and one app-only helper. This is a summary of the exposed tool metadata, not a client instruction set. Exact argument and response schemas are available from the [MCP endpoint](https://mcp.nirayana.org/mcp) via the protocol's `tools/list` method.
+
+- `show_sky`: Sky or birth-chart facts and optional interactive views. No arguments means the current sky; a timed historical moment uses local date, clock time and IANA time zone. Timed local chart views also use latitude and longitude. No birth time means no precise ascendant.
+- `get_life_periods`: Nine Vimshottari dasha periods with nine sub-periods each, calculated from the sidereal Moon. Requires birth date, actual local clock time and IANA time zone; optional sidereal convention and period-year length. Returns dates, not predictions.
+- `get_positions`: Apparent positions and daily speeds for the Sun, Moon, planets and lunar nodes at one UT1 instant or an evenly spaced series; tropical by default, with sidereal, origin and coordinate options. Limit: 200 body-time combinations.
+- `get_chart_angles`: Ascendant, midheaven, local sidereal time and whole-sign house cusps for a UT1 instant and geographic coordinates.
+- `get_rise_set`: Sun or Moon rise and set in up to 31 consecutive 24-hour windows, from a starting UT1 instant and geographic coordinates; reports if no crossing occurs.
+- `find_eclipses`: Global solar and/or lunar eclipse types and times of greatest eclipse within a UT1 date interval of at most ten years. Does not calculate local visibility.
+- `get_data_info`: Active planetary kernel, SHA-256, coverage, conventions and server version. No arguments required.
+
+The additional `get_sky_window` helper is marked app-only by the live server metadata. It supplies sampled sidereal motion for the embedded wheel, rather than a model-facing tool.
+
 ## Is an astrology reading a scientific prediction?
 
 No. Astronomical coordinates describe where the bodies were or will be under specified models; astrology is a set of interpretive traditions and its predictive assertions are not established by the numerical ephemeris checks. The accuracy results are not evidence that a chart predicts personal outcomes.

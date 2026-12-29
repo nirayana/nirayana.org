@@ -35,6 +35,7 @@ The first public library release is 1.2.0, published on 27 December 2026. The lo
 - [Claude connector](https://claude.ai/directory/connectors/nirayana): Published directory connector.
 - [Local CLI and libraries](https://nirayana.org/#build): Deterministic local calculations, no shared hosted quota.
 - [Agent mode](https://nirayana.org/agents/#can-chatgpt-calculate-a-birth-chart-with-nirayana): Compatible remote MCP clients; ChatGPT directory listing pending review.
+- [MCP tool catalogue](https://nirayana.org/agents/#which-mcp-tools-are-available): Seven model-facing tools and the app-only wheel helper; purposes, inputs and limitations.
 
 ## Optional
 

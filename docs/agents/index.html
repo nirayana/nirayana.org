@@ -109,6 +109,22 @@
 
 <p>Local calculations can stay on the chosen machine once the kernel has been downloaded. A hosted MCP calculation sends the necessary time and place parameters to the service. A chat provider may separately process chat text according to its own terms. This reference requires no profile, sign-in or personal input.</p>
 
+<h2 id="which-mcp-tools-are-available">Which MCP tools are available?</h2>
+
+<p>The hosted MCP server exposes seven model-facing read-only calculation tools and one app-only helper. This is a summary of the exposed tool metadata, not a client instruction set. Exact argument and response schemas are available from the <a href="https://mcp.nirayana.org/mcp">MCP endpoint</a> via the protocol&#39;s <code>tools/list</code> method.</p>
+
+<ul>
+  <li><code>show_sky</code>: Sky or birth-chart facts and optional interactive views. No arguments means the current sky; a timed historical moment uses local date, clock time and IANA time zone. Timed local chart views also use latitude and longitude. No birth time means no precise ascendant.</li>
+  <li><code>get_life_periods</code>: Nine Vimshottari dasha periods with nine sub-periods each, calculated from the sidereal Moon. Requires birth date, actual local clock time and IANA time zone; optional sidereal convention and period-year length. Returns dates, not predictions.</li>
+  <li><code>get_positions</code>: Apparent positions and daily speeds for the Sun, Moon, planets and lunar nodes at one UT1 instant or an evenly spaced series; tropical by default, with sidereal, origin and coordinate options. Limit: 200 body-time combinations.</li>
+  <li><code>get_chart_angles</code>: Ascendant, midheaven, local sidereal time and whole-sign house cusps for a UT1 instant and geographic coordinates.</li>
+  <li><code>get_rise_set</code>: Sun or Moon rise and set in up to 31 consecutive 24-hour windows, from a starting UT1 instant and geographic coordinates; reports if no crossing occurs.</li>
+  <li><code>find_eclipses</code>: Global solar and/or lunar eclipse types and times of greatest eclipse within a UT1 date interval of at most ten years. Does not calculate local visibility.</li>
+  <li><code>get_data_info</code>: Active planetary kernel, SHA-256, coverage, conventions and server version. No arguments required.</li>
+</ul>
+
+<p>The additional <code>get_sky_window</code> helper is marked app-only by the live server metadata. It supplies sampled sidereal motion for the embedded wheel, rather than a model-facing tool.</p>
+
 <h2 id="is-an-astrology-reading-a-scientific-prediction">Is an astrology reading a scientific prediction?</h2>
 
 <p>No. Astronomical coordinates describe where the bodies were or will be under specified models; astrology is a set of interpretive traditions and its predictive assertions are not established by the numerical ephemeris checks. The accuracy results are not evidence that a chart predicts personal outcomes.</p>
@@ -138,6 +154,7 @@
       <li><a href="#where-can-i-install-it">Where can I install it?</a></li>
       <li><a href="#what-data-is-required">What data is required?</a></li>
       <li><a href="#can-chatgpt-calculate-a-birth-chart-with-nirayana">Can ChatGPT calculate a birth chart with Nirayana?</a></li>
+      <li><a href="#which-mcp-tools-are-available">Which MCP tools are available?</a></li>
       <li><a href="#is-an-astrology-reading-a-scientific-prediction">Is an astrology reading a scientific prediction?</a></li>
       <li><a href="#what-if-the-birth-time-is-unknown">What if the birth time is unknown?</a></li>
       <li><a href="#where-are-the-examples-and-source">Where are the examples and source?</a></li>
