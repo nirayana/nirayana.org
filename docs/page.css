@@ -12,11 +12,11 @@
 .ask-lead { margin: 0 0 32px; max-width: 30ch; color: var(--muted); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.45; }
 .ask-copy .button:not(.button-ink, .button-quiet):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .talk { min-width: 0; margin: 0; }
-/* The demo: one frame that never changes size. Only what is inside it moves. */
-.demo { --demo-h: clamp(660px, calc(100svh - var(--nav-h) - 124px), 800px); --reply-h: 68px; --box-h: 68px;
-  height: var(--demo-h); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
-.demo-chat { flex: 1; min-height: 0; overflow: hidden; padding: 20px 20px 0; }
-.demo-you { width: fit-content; max-width: 82%; margin: 0 0 20px auto; padding: 12px 16px; background: var(--bg-raised); border-radius: 18px; font-size: 16px; line-height: 1.4;
+/* Keep the submitted question above the visual and reserve space for its longest scene. */
+.demo { --demo-h: clamp(660px, calc(100svh - var(--nav-h) - 124px), 800px); --reply-h: 68px; --box-h: 68px; --prompt-h: 110px;
+  min-height: var(--demo-h); overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+.demo-chat { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(var(--prompt-h), auto) auto auto minmax(var(--reply-h), auto); padding: 20px 20px 0; }
+.demo-you { align-self: start; width: fit-content; max-width: 82%; margin: 0 0 20px auto; padding: 12px 16px; background: var(--bg-raised); border-radius: 18px; font-size: 16px; line-height: 1.4;
   transform-origin: 100% 100%; }
 .demo-tool { display: flex; align-items: center; gap: 10px; min-height: 24px; margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .demo-orbit { flex: none; width: 16px; height: 16px; position: relative; border: 1.5px solid var(--line-strong); border-radius: 50%; }
@@ -28,7 +28,7 @@
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .demo iframe { display: block; width: 100%; height: calc(var(--demo-h) - var(--box-h) - var(--reply-h) - 50px); border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color-scheme: inherit; }
-.demo-reply { height: var(--reply-h); margin: 0; padding-top: 12px; font-size: 16px; line-height: 1.5; }
+.demo-reply { min-height: var(--reply-h); margin: 0; padding-top: 12px; font-size: 16px; line-height: 1.5; }
 .demo-you, .demo-tool, .demo iframe { opacity: 0; transform: translateY(10px); transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out); }
 .demo-you.is-in, .demo-tool.is-in, .demo iframe.is-in { opacity: 1; transform: none; }
 .demo.is-cut * { transition: none !important; }

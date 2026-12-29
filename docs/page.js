@@ -22,12 +22,12 @@ for (const button of document.querySelectorAll(".copyline button")) {
 const demo = document.getElementById("demo");
 if (demo) {
   const SCENES = [
-    { view: "wheel", ask: "Where was the Moon when I was born? 12 May 1990, 2:30 pm, Delhi.",
-      reply: "Your Moon was in Scorpio, just past full. Tradition gives Scorpio deep feeling, kept quiet. Want to see the sky over Delhi that afternoon?" },
-    { view: "sky", ask: "Yes. What was above me?",
-      reply: "The Sun, with Mercury, Venus and Jupiter hidden in its light. Your Moon had not risen yet. Want to see which chapter of life you are in?" },
-    { view: "life", ask: "Which chapter of my life am I in?",
-      reply: "Tradition gives these years to the Sun, until 2028. The twenty before them belonged to Venus. What changed for you around 2022?" },
+    { view: "wheel", ask: "Where was the Moon when OpenAI was born? 11 Dec 2015, noon, San Francisco.",
+      reply: "A new Moon, just into Sagittarius at our illustrative noon. A rather fitting sky for a new idea. Want to see what was overhead?" },
+    { view: "sky", ask: "Yes. What was above San Francisco?",
+      reply: "The seven classical planets were above the horizon, though daylight hid most of them. The Moon was close to the Sun. What about the traditional life periods?" },
+    { view: "life", ask: "And the traditional life periods?",
+      reply: "In this illustrative chart, the Venus period starts 25 November 2022, five days before ChatGPT launched. A lovely coincidence, not a prediction." },
   ];
   const TOOL = 350, DRAW = 850, SPEAK = 1500, WORD = 75, STAY = 5200;
   for (const scene of SCENES) {
@@ -35,13 +35,13 @@ if (demo) {
     scene.length = SPEAK + scene.words.length * WORD + STAY;
   }
   const at = (id) => document.getElementById(id);
-  const canvas = at("demo-canvas"), chat = at("demo-chat"), you = at("demo-you"), reply = at("demo-reply");
+  const canvas = at("demo-canvas"), you = at("demo-you"), reply = at("demo-reply");
   const play = at("demo-play"), picks = [...document.querySelectorAll(".demo-pick")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let index = 0, clock = 0, playing = !calm, seen = false, ready = false, last = 0, down = false, marked = false;
+  let index = 0, clock = 0, playing = !calm, seen = false, ready = false, last = 0, marked = false;
 
   // The AI app's side of the conversation with the canvas.
-  const example = fetch("assets/canvas/example.json").then((response) => response.json());
+  const example = fetch("assets/canvas/example.json?v=2").then((response) => response.json());
   const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   const send = (message) => canvas.contentWindow.postMessage({ jsonrpc: "2.0", ...message }, location.origin);
   const result = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
@@ -88,7 +88,7 @@ if (demo) {
     index = next;
     const scene = SCENES[index];
     clock = finished ? scene.length : 0;
-    down = marked = false;
+    marked = false;
     demo.classList.add("is-cut");
     you.textContent = scene.ask;
     reply.replaceChildren(...scene.words.flatMap((word) => {
@@ -96,7 +96,6 @@ if (demo) {
       span.textContent = word;
       return [span, " "];
     }));
-    chat.scrollTop = 0;
     picks.forEach((pick, place) => {
       pick.toggleAttribute("aria-current", place === index);
       pick.style.setProperty("--done", place < index ? 1 : 0);
@@ -116,10 +115,6 @@ if (demo) {
     const drawn = since >= DRAW;
     canvas.classList.toggle("is-in", drawn);
     canvas.inert = !drawn;
-    if (drawn && !down) {
-      down = true;
-      chat.scrollTo({ top: chat.scrollHeight, behavior: calm ? "auto" : "smooth" });
-    }
     const said = Math.floor((since - SPEAK) / WORD);
     [...reply.children].forEach((word, place) => word.classList.toggle("is-in", place < said));
     if (scene.view === "wheel" && said > 2 && !marked && !calm) {

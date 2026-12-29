@@ -7,7 +7,7 @@ import { Ayanamsa, fromLocal, Instant, offsetSeconds } from "./engine.js";
 const $ = (id) => document.getElementById(id);
 const date = $("date"), time = $("time"), city = $("city"), list = $("cities");
 const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const DELHI = { name: "Delhi", latitude: 28.6519, longitude: 77.2315, zone: "Asia/Kolkata" };
+const EXAMPLE_PLACE = { name: "San Francisco", latitude: 37.7749, longitude: -122.4194, zone: "America/Los_Angeles" };
 let place, picked = false, timeKnown = true, set = null;
 const say = (text = "") => { $("say").textContent = text; };
 
@@ -190,11 +190,11 @@ for (const field of [date, time]) field.addEventListener("change", useFields);
 $("ask-form").addEventListener("submit", (event) => { event.preventDefault(); useFields(); });
 async function start() {
   while (!data.index) await new Promise((resolve) => setTimeout(resolve, 40));
-  if (location.hash === "#example") { // The birth in the demo on the front page.
-    place = DELHI;
+  if (location.hash === "#example") { // The illustrative noon sky for OpenAI’s announcement on the front page.
+    place = EXAMPLE_PLACE;
     city.value = place.name;
-    date.value = "1990-05-12";
-    time.value = "14:30";
+    date.value = "2015-12-11";
+    time.value = "12:00";
     useFields();
   } else {
     picked = !state.followNow;
