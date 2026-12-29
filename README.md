@@ -33,6 +33,20 @@ node tools/playground/build.mjs /path/to/nirayana/mcp/server
 python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
 
+## Agent reference
+
+The readable [Agent mode](https://nirayana.org/agents/) and plain-text mirror
+`docs/llms-full.txt` are generated from the single authored Markdown source
+`docs/agents/index.md`. The public `docs/llms.txt` is a small resource index.
+All routes are static and crawlable without executing JavaScript.
+
+When the published library version changes, keep the homepage, Playground and resource index aligned with the Markdown reference. After editing, regenerate and check the matching views:
+
+```sh
+node tools/agent-reference.mjs
+node tools/agent-reference.mjs --check
+```
+
 ## Published
 
 Nirayana 1.2.0 launched on 27 December 2026. The full website is published from `main` immediately; no countdown or scheduled opening is needed. The historical data-generator pin above is not the public installation version. The current library installation is [v1.2.0](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install) for Swift, Python and TypeScript.

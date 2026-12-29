@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirayana Agent mode | Open-source ephemeris reference</title>
+<meta name="description" content="A read-only, source-linked reference for the open-source Nirayana sidereal and tropical ephemeris: packages, MCP, astronomical data, accuracy and limitations.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://nirayana.org/agents/">
+<link rel="alternate" type="text/markdown" href="https://nirayana.org/agents/index.md" title="Nirayana raw Markdown reference">
+<link rel="describedby" href="https://nirayana.org/llms.txt">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="agent.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nirayana.org/agents/">
+<meta property="og:title" content="Nirayana: Agent mode">
+<meta property="og:description" content="Read the facts, versions, data sources and limitations, without the demo.">
+<meta property="og:image" content="https://nirayana.org/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://nirayana.org/agents/#page",
+  "url": "https://nirayana.org/agents/",
+  "name": "Nirayana Agent mode",
+  "description": "Public factual reference for the open-source Nirayana sidereal and tropical ephemeris: data, package installation, MCP connection, accuracy and limitations.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://nirayana.org/",
+    "name": "Nirayana"
+  },
+  "about": {
+    "@id": "https://nirayana.org/#software"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#reference">Skip to reference</a>
+<header class="masthead">
+  <div class="frame mast-inner">
+    <a class="wordmark" href="/" aria-label="Nirayana home">Nirayana<span aria-hidden="true">.</span></a>
+    <nav class="mode" aria-label="Site mode"><a href="/">Human site</a><a href="/agents/" aria-current="page">Agent mode</a></nav>
+    <a class="raw-link" href="/agents/index.md" type="text/markdown">Raw Markdown <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="reference" class="frame reference">
+  <article>
+    <p class="eyebrow">Public reference · read-only</p>
+    <h1>Nirayana: facts and documentation for agents</h1>
+    <p class="format-note">Reference formats: <a href="/agents/index.md" type="text/markdown">Markdown</a> · <a href="/llms-full.txt">Full plain text</a>. <a href="/llms.txt">Resource index</a>.</p>
+<blockquote><p>Nirayana is an open-source, local-first sidereal and tropical ephemeris for Swift, Python, TypeScript and the command line. It calculates astronomical positions from NASA JPL DE440 data and provides an optional hosted MCP connection for AI clients.</p></blockquote>
+
+<p>Public library release: <strong>1.2.0</strong>, published 27 December 2026. This is a read-only reference of public facts and source links. It contains no instructions to a model and no personal birth profile.</p>
+
+<h2 id="what-does-nirayana-calculate">What does Nirayana calculate?</h2>
+
+<p>The core library calculates planetary positions, calendars and time scales, sidereal time, chart angles, Sun and Moon rise and set, and global solar and lunar eclipses. Nirayana has explicit ayanamsa conventions and supports both tropical and sidereal coordinates. Its strengths are deterministic calculations, visible provenance and local execution, not an embedded language model.</p>
+
+<p>Nirayana is deliberately narrower than general-purpose astrology software: no asteroids, no fixed stars, and one house system (whole sign). See the <a href="https://github.com/nirayana/nirayana">library documentation</a> and <a href="https://github.com/nirayana/nirayana/blob/main/docs/CONVENTIONS.md">conventions</a> for the exact scope.</p>
+
+<h2 id="what-does-sidereal-mean">What does sidereal mean?</h2>
+
+<p>Tropical longitudes use the equinox as their zero point; sidereal longitudes apply an explicitly chosen ayanamsa, an offset from the tropical zodiac. Nirayana makes the convention explicit. Its five fitted J2000 compatibility anchors, including Lahiri, use numerical values supplied by the maintainer from Swiss Ephemeris 2.10.03 as an external black box. The reference&#39;s source, ports and wrappers were not used in the implementation. These are compatibility fits, not a published historical definition of Lahiri.</p>
+
+<ul>
+  <li><a href="https://github.com/nirayana/nirayana/blob/main/docs/AYANAMSA-ANCHORS.md">Ayanamsa anchors, conventions and source</a></li>
+  <li><a href="https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md">Full provenance, with the named reference and withheld-file inventory</a></li>
+</ul>
+
+<h2 id="how-accurate-is-it">How accurate is it?</h2>
+
+<p>The largest apparent planet and Moon longitude difference in the published JPL Horizons checks was <strong>0.022767 arcseconds (rounded to 0.023″)</strong> across 665 rows. That measures the reported comparison set, not a universal error bound for every calculation, time or model choice. The public release gate covers 10 files and 2,807 rows.</p>
+
+<p>The historical comparison suite is larger; 12 externally supplied numerical comparison files comprising 4,979 rows are withheld pending redistribution clearance. Their hashes, row counts and rationale are documented in provenance. They are not part of the public release gate or a claim of publicly reproducible validation.</p>
+
+<ul>
+  <li><a href="https://github.com/nirayana/nirayana/blob/main/docs/ACCURACY.md">Accuracy report and limitations</a></li>
+  <li><a href="https://github.com/nirayana/nirayana/blob/main/docs/RELEASE-GATE.md">Public release gate and reproduction</a></li>
+  <li><a href="https://github.com/nirayana/nirayana/blob/main/tests/vectors/manifest.json">Public validation manifest</a></li>
+</ul>
+
+<h2 id="where-can-i-install-it">Where can I install it?</h2>
+
+<p>The published library version on these links is 1.2.0. These are version-pinned examples for reproducibility; they do not assert compatibility test results beyond documented evidence.</p>
+
+<ul>
+  <li>Swift Package Manager: <code>.package(url: &quot;https://github.com/nirayana/nirayana.git&quot;, exact: &quot;1.2.0&quot;)</code> · <a href="https://swiftpackageindex.com/nirayana/nirayana">Swift Package Index</a></li>
+  <li>Python: <code>pip install nirayana==1.2.0</code> · <a href="https://pypi.org/project/nirayana/1.2.0/">PyPI release</a></li>
+  <li>TypeScript: <code>npm install nirayana@1.2.0</code> · <a href="https://www.npmjs.com/package/nirayana">npm</a></li>
+  <li>Command line: <code>brew install nirayana/tap/nirayana</code> · <a href="https://github.com/nirayana/homebrew-tap">Official Homebrew tap</a></li>
+  <li><a href="https://github.com/nirayana/nirayana/tree/1.2.0">Source at tag 1.2.0</a> · <a href="https://github.com/nirayana/nirayana/blob/main/docs/releases/1.2.0.md">Release notes</a> · <a href="https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install">Install documentation</a></li>
+</ul>
+
+<h2 id="what-data-is-required">What data is required?</h2>
+
+<p>The planet data file is separate from the packages. DE440s is approximately 33 MB and covers the full years 1850–2149; full DE440 covers the full years 1550–2649. Exact TDB endpoints and calculation probe margins are documented in the <a href="https://github.com/nirayana/nirayana/blob/main/docs/KERNELS.md">kernel reference</a>. The <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp">NASA JPL DE440s kernel</a> is supplied by JPL. The CLI command <code>nirayana fetch-data</code> downloads and checks the small kernel. There is no silent fallback to an approximate planetary model.</p>
+
+<p>The public browser Playground is different: it reads generated daily positions for 1900–2099 and calculates the rising sign in the browser. It is a demonstration, not the full arbitrary-instant precision API.</p>
+
+<h2 id="can-chatgpt-calculate-a-birth-chart-with-nirayana">Can ChatGPT calculate a birth chart with Nirayana?</h2>
+
+<p>Compatible AI clients can use Nirayana for calculation. The <a href="https://mcp.nirayana.org/mcp">hosted MCP endpoint</a> exposes calculated sky data and chart views to compatible clients. It is free with one shared daily request limit and no Nirayana account. If the quota is exhausted, it resets at midnight UTC; the locally installed CLI and libraries do not use this shared quota.</p>
+
+<ul>
+  <li><a href="https://claude.ai/directory/connectors/nirayana">Claude connector</a>: published in Claude&#39;s directory.</li>
+  <li>ChatGPT&#39;s directory listing is pending review. A compatible client that supports adding a custom remote MCP server may connect to the endpoint.</li>
+</ul>
+
+<p>Local calculations can stay on the chosen machine once the kernel has been downloaded. A hosted MCP calculation sends the necessary time and place parameters to the service. A chat provider may separately process chat text according to its own terms. This reference requires no profile, sign-in or personal input.</p>
+
+<h2 id="is-an-astrology-reading-a-scientific-prediction">Is an astrology reading a scientific prediction?</h2>
+
+<p>No. Astronomical coordinates describe where the bodies were or will be under specified models; astrology is a set of interpretive traditions and its predictive assertions are not established by the numerical ephemeris checks. The accuracy results are not evidence that a chart predicts personal outcomes.</p>
+
+<h2 id="what-if-the-birth-time-is-unknown">What if the birth time is unknown?</h2>
+
+<p>A date alone does not establish a precise ascendant or house layout. Planet positions can also change across a date; the Moon or another body may cross a sign or nakshatra boundary. Location and time zone matter for a timed chart. Date-only information supports a less specific description, not a fabricated birth time.</p>
+
+<h2 id="where-are-the-examples-and-source">Where are the examples and source?</h2>
+
+<ul>
+  <li><a href="https://nirayana.org/">Human site</a>: interactive demonstration and developer setup.</li>
+  <li><a href="https://nirayana.org/playground/">Playground</a>: a date, time and place picker, computed in the browser.</li>
+  <li><a href="https://astral.sidc.ai/">Astral Journey</a>: an example using Nirayana-powered AstralEngine for birth charts and traditional life periods.</li>
+  <li><a href="https://sky.sidc.ai/">Your Sky</a>: a shareable sky wheel.</li>
+  <li><a href="https://github.com/nirayana/nirayana">Public source repository</a> · <a href="https://github.com/nirayana/nirayana/issues">Issues</a></li>
+  <li><a href="https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE">MIT code licence</a> · <a href="https://github.com/nirayana/nirayana/blob/1.2.0/NOTICE">Third-party attribution</a></li>
+</ul>
+
+<p>Nirayana code is MIT-licensed. ERFA and its TypeScript translation retain BSD-3-Clause terms; attributed historical number tables retain CC BY 4.0. Source and registry names identify data, comparisons and distributions, not endorsements.</p>
+  </article>
+  <aside class="reference-aside">
+    <nav aria-label="On this page"><p>On this page</p><ul>
+      <li><a href="#what-does-nirayana-calculate">What does Nirayana calculate?</a></li>
+      <li><a href="#what-does-sidereal-mean">What does sidereal mean?</a></li>
+      <li><a href="#how-accurate-is-it">How accurate is it?</a></li>
+      <li><a href="#where-can-i-install-it">Where can I install it?</a></li>
+      <li><a href="#what-data-is-required">What data is required?</a></li>
+      <li><a href="#can-chatgpt-calculate-a-birth-chart-with-nirayana">Can ChatGPT calculate a birth chart with Nirayana?</a></li>
+      <li><a href="#is-an-astrology-reading-a-scientific-prediction">Is an astrology reading a scientific prediction?</a></li>
+      <li><a href="#what-if-the-birth-time-is-unknown">What if the birth time is unknown?</a></li>
+      <li><a href="#where-are-the-examples-and-source">Where are the examples and source?</a></li>
+    </ul></nav>
+  </aside>
+</main>
+<footer class="frame reference-footer">
+  <p>Generated from the public Markdown reference. No script or account is required to read it.</p>
+  <nav aria-label="Other resources"><a href="/">Human site</a> · <a href="/playground/">Playground</a> · <a href="https://github.com/nirayana/nirayana">Source</a></nav>
+</footer>
+</body>
+</html>

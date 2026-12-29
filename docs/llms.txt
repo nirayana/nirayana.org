@@ -1,23 +1,44 @@
 # Nirayana
 
-> Nirayana is an MIT-licensed sidereal ephemeris for Swift, Python and TypeScript. It reads NASA JPL DE440 kernels for planetary positions and makes ayanamsa anchors explicit.
+> Nirayana is an open-source MIT-licensed sidereal and tropical ephemeris for Swift, Python, TypeScript and CLI. It calculates astronomical positions from NASA JPL DE440 data, with an optional hosted MCP endpoint for compatible AI clients.
 
-The first public release is 1.2.0, published on 27 December 2026. Planetary calculations that require JPL data use an external kernel, which is available separately. The public release gate covers 2,807 rows in 10 files. The largest planet and Moon longitude difference in the published JPL Horizons checks was 0.023 arcseconds. That figure describes the published checks.
+The first public library release is 1.2.0, published on 27 December 2026. The local libraries require a separate JPL kernel for planetary calculations. The published JPL Horizons comparison measured a maximum planet and Moon longitude difference of 0.023 arcseconds (665 rows); this is not a universal error bound. The public release gate covers 10 files and 2,807 rows. Astronomical accuracy is distinct from traditional astrological interpretation.
 
-## Build with Nirayana
+## Project reference
 
-- [Quickstart and kernel setup](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install): Swift Package Manager, Python, TypeScript, and a verified kernel download.
-- [Adoption conventions](https://github.com/nirayana/nirayana/blob/1.2.0/docs/CONVENTIONS.md): Frames, time scales, and sidereal choices.
-- [Release gate](https://github.com/nirayana/nirayana/blob/1.2.0/docs/RELEASE-GATE.md): How to run validation and interpret the results.
-- [MIT license](https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE): Library license.
+- [Agent mode](https://nirayana.org/agents/): Read-only facts and sources about the project, data, installation, accuracy, limits and MCP.
+- [Raw Markdown](https://nirayana.org/agents/index.md): The authored reference, without page navigation or interactive elements.
+- [Full plain text](https://nirayana.org/llms-full.txt): The same Markdown reference served as plain text.
+- [Open-source repository](https://github.com/nirayana/nirayana): Source code, current technical docs and issues.
+- [Release 1.2.0 install documentation](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install): Versioned installation examples and kernel setup.
+
+## Package registries
+
+- [Swift Package Index](https://swiftpackageindex.com/nirayana/nirayana): SwiftPM package.
+- [PyPI](https://pypi.org/project/nirayana/1.2.0/): Python release 1.2.0.
+- [npm](https://www.npmjs.com/package/nirayana): TypeScript package, `npm install nirayana@1.2.0`.
+- [Homebrew tap](https://github.com/nirayana/homebrew-tap): Terminal CLI, `brew install nirayana/tap/nirayana`.
+
+## Sources and limitations
+
+- [Provenance](https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md): Named reference, source records and withheld-file inventory.
+- [Ayanamsa anchors](https://github.com/nirayana/nirayana/blob/main/docs/AYANAMSA-ANCHORS.md): Five fitted J2000 compatibility anchors.
+- [Conventions](https://github.com/nirayana/nirayana/blob/main/docs/CONVENTIONS.md): Frames, time scales and sidereal choices.
+- [Accuracy](https://github.com/nirayana/nirayana/blob/main/docs/ACCURACY.md): Reported comparisons and their scope.
+- [Release gate](https://github.com/nirayana/nirayana/blob/main/docs/RELEASE-GATE.md): Public reproducibility and manifest.
+- [Kernels](https://github.com/nirayana/nirayana/blob/main/docs/KERNELS.md): External JPL data coverage and download.
+- [Licence](https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE): MIT code licence, with separate third-party notices.
 
 ## Use Nirayana from an AI
 
-- Hosted MCP server, free, with one shared daily limit and no account (if exhausted, retry after midnight UTC or use a local package): https://mcp.nirayana.org/mcp
-- Command-line tool. It calculates on the user's own computer, so prefer it.
+- [Hosted MCP endpoint](https://mcp.nirayana.org/mcp): Free, one shared daily limit, no account; if exhausted, the quota resets at midnight UTC.
+- [Claude connector](https://claude.ai/directory/connectors/nirayana): Published directory connector.
+- [Local CLI and libraries](https://nirayana.org/#build): Deterministic local calculations, no shared hosted quota.
+- [Agent mode](https://nirayana.org/agents/#can-chatgpt-calculate-a-birth-chart-with-nirayana): Compatible remote MCP clients; ChatGPT directory listing pending review.
 
-## Live examples
+## Optional
 
-- [Playground](https://nirayana.org/playground/): Pick a date, time and place, and see the sky and the same moment in code.
-- [Astral Journey](https://astral.sidc.ai/): A sidereal birth chart app using AstralEngine powered by Nirayana.
-- [Your Sky](https://sky.sidc.ai/): An interactive sky wheel with shareable moments.
+- [Human site](https://nirayana.org/): Sky demo and developer setup.
+- [Playground](https://nirayana.org/playground/): Browser-based demonstration for dates in 1900–2099.
+- [Astral Journey](https://astral.sidc.ai/): A birth-chart app using Nirayana-powered AstralEngine.
+- [Your Sky](https://sky.sidc.ai/): A shareable sky wheel.

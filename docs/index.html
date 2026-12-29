@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nirayana: where was the Moon when you were born?</title>
-<meta name="description" content="Connect Nirayana to your AI to look up real sidereal planet positions and charts from NASA JPL DE440 data. Free and open source under the MIT licence.">
+<title>Nirayana | Open-source sidereal ephemeris for the real sky</title>
+<meta name="description" content="Nirayana is an open-source sidereal and tropical ephemeris for Swift, Python, TypeScript, CLI and MCP. Calculate the real sky with NASA JPL DE440 data.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbf8">
 <link rel="canonical" href="https://nirayana.org/">
 <link rel="describedby" href="/llms.txt">
+<link rel="alternate" type="text/markdown" href="/agents/index.md" title="Nirayana facts and documentation in Markdown">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
+  "@id": "https://nirayana.org/#software",
   "name": "Nirayana",
   "url": "https://nirayana.org/",
-  "description": "MIT-licensed sidereal ephemeris for Swift, Python and TypeScript using NASA JPL DE440 kernels for planetary positions.",
+  "description": "Open-source sidereal and tropical ephemeris for Swift, Python and TypeScript using NASA JPL DE440 kernels for planetary positions.",
+  "subjectOf": {"@id":"https://nirayana.org/agents/#page"},
   "codeRepository": "https://github.com/nirayana/nirayana",
   "license": "https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE",
   "programmingLanguage": [
@@ -57,7 +60,7 @@
 })();
 </script>
 <link rel="stylesheet" href="styles.css?v=13">
-<link rel="stylesheet" href="page.css?v=14">
+<link rel="stylesheet" href="page.css?v=15">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
@@ -85,6 +88,7 @@
       <a href="#ask">Connect</a>
       <a href="#look">Apps</a>
       <a href="#build">Developers</a>
+      <a href="/agents/" title="Agent mode: public Markdown reference">Agents</a>
     </div>
     <div class="nav-actions">
       <a class="button button-quiet nav-cta after-launch" href="https://github.com/nirayana/nirayana">GitHub</a>
@@ -148,7 +152,7 @@
         <h2 id="ask-title">Your AI is good with words. <span class="gives-line"><span class="gives-small">This gives it the</span> <span class="kinetic-star">sky</span></span></h2>
         <div class="kinetic-orbit" aria-hidden="true"><span></span></div>
       </div>
-      <p class="sub">Without Nirayana, it guesses where the planets were. With it, every position is worked out from NASA JPL data.</p>
+      <p class="sub">Nirayana works out astronomical positions from NASA JPL data, so an AI can answer from a calculation rather than a guess.</p>
       <ul class="routes">
         <li>
           <span class="route-mark is-claude"><svg class="logo" aria-hidden="true"><use href="#i-claude"/></svg></span>
@@ -198,63 +202,35 @@
   </section>
 
   <section class="band" id="build" aria-labelledby="build-title">
-    <div class="container build">
-      <div>
-        <p class="kicker">Developers</p>
-        <h2 id="build-title">One call, five ways in</h2>
-        <p class="sub">Same position everywhere. <span class="wide-only">The output is the library’s own, for 25 December 2026 at 18:00 UT.</span></p>
-        <p class="proof" id="validation"><strong>0.023″</strong>The largest planet and Moon longitude difference from JPL Horizons in our published checks. <a href="https://github.com/nirayana/nirayana/blob/1.2.0/README.md#accuracy-and-validation">Audit it</a>.</p>
+    <div class="container build developer-install">
+      <div class="developer-intro">
+        <h2 id="build-title">Developers</h2>
+        <p class="sub">Available now: Swift, Python and TypeScript 1.2.0, plus a command-line tool and MCP.</p>
       </div>
-      <div class="phone-only phone-build">
-        <p>Available now: Swift, Python and TypeScript 1.2.0, plus a command-line tool and MCP.</p>
+      <div class="developer-actions" id="install">
+        <ul class="developer-command-list" aria-label="Five ways to connect or install">
+          <li class="developer-command">
+            <div class="developer-command-head"><h3>Swift</h3><a href="https://swiftpackageindex.com/nirayana/nirayana">Swift Package Index <span aria-hidden="true">↗</span></a></div>
+            <div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.0")</code><button type="button" aria-label="Copy Swift package declaration" aria-live="polite">Copy</button></div>
+          </li>
+          <li class="developer-command">
+            <div class="developer-command-head"><h3>Python</h3><a href="https://pypi.org/project/nirayana/1.2.0/">PyPI <span aria-hidden="true">↗</span></a></div>
+            <div class="copyline"><code>pip install nirayana==1.2.0</code><button type="button" aria-label="Copy Python install command" aria-live="polite">Copy</button></div>
+          </li>
+          <li class="developer-command">
+            <div class="developer-command-head"><h3>TypeScript</h3><a href="https://www.npmjs.com/package/nirayana">npm <span aria-hidden="true">↗</span></a></div>
+            <div class="copyline"><code>npm install nirayana@1.2.0</code><button type="button" aria-label="Copy TypeScript install command" aria-live="polite">Copy</button></div>
+          </li>
+          <li class="developer-command">
+            <div class="developer-command-head"><h3>Command line</h3><a href="https://github.com/nirayana/homebrew-tap">Homebrew <span aria-hidden="true">↗</span></a></div>
+            <div class="copyline"><code>brew install nirayana/tap/nirayana</code><button type="button" aria-label="Copy Homebrew install command" aria-live="polite">Copy</button></div>
+          </li>
+          <li class="developer-command">
+            <div class="developer-command-head"><h3>MCP</h3><a href="/agents/#can-chatgpt-calculate-a-birth-chart-with-nirayana">Connection guide <span aria-hidden="true">↗</span></a></div>
+            <div class="copyline"><code>https://mcp.nirayana.org/mcp</code><button type="button" aria-label="Copy hosted MCP address" aria-live="polite">Copy</button></div>
+          </li>
+        </ul>
         <a class="button button-quiet" href="https://github.com/nirayana/nirayana">See the code on GitHub</a>
-      </div>
-      <div class="code wide-only" id="install">
-        <div class="tabs" role="tablist" aria-label="Ways to use Nirayana">
-          <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Libraries</span><button role="tab" id="tab-swift" aria-controls="panel-swift" aria-selected="true" type="button">Swift</button><button role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1" type="button">Python</button><button role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" tabindex="-1" type="button">TypeScript</button></div>
-          <div class="tab-group" role="presentation"><span class="tab-label" aria-hidden="true">Tools</span><button role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1" type="button">CLI</button><button role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1" type="button">MCP</button></div>
-        </div>
-        <div class="panels">
-        <div role="tabpanel" id="panel-swift" aria-labelledby="tab-swift"><div class="copyline"><code>.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.0")</code><button type="button" aria-label="Copy the Swift package line">Copy</button></div><pre><code>import Nirayana
-
-let eph = try Ephemeris(url: kernelURL)  <span class="c">// de440.bsp</span>
-let t = try Instant(year: 2026, month: 12, day: 25, hour: 18)
-let lahiri = try Ayanamsa(.lahiri, anchorMode: .referenceJ2000)
-let moon = try eph.position(.moon, at: t, zodiac: .sidereal(lahiri))
-
-print(moon.longitude)
-<span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="copyline"><code>pip install nirayana==1.2.0</code><button type="button" aria-label="Copy the Python install command">Copy</button></div><pre><code>from nirayana import Ayanamsa, Ephemeris, Instant, Sidereal
-
-eph = Ephemeris(kernel_path)  <span class="c"># de440.bsp</span>
-t = Instant.from_calendar(2026, 12, 25, hour=18)
-lahiri = Ayanamsa("lahiri", anchor_mode="reference_j2000")
-moon = eph.position("moon", t, zodiac=Sidereal(lahiri))
-
-print(moon.longitude)
-<span class="c"># 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre><p class="data-note">Needs JPL’s data file. From a source checkout, run <code>python3 tools/fetch_de440.py de440.bsp</code>. It checks the size and SHA-256.</p></div>
-        <div role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden><div class="copyline"><code>npm install nirayana@1.2.0</code><button type="button" aria-label="Copy the npm command">Copy</button></div><pre><code>import { Ayanamsa, Instant } from 'nirayana';
-import { openEphemerisSync } from 'nirayana/node';
-
-const eph = openEphemerisSync('de440.bsp');
-const t = Instant.fromCalendar(2026, 12, 25, 18);
-const lahiri = new Ayanamsa('lahiri', { anchorMode: 'reference_j2000' });
-const moon = eph.position('moon', t, { zodiac: lahiri });
-
-console.log(moon.longitude);
-<span class="c">// 93.74985302511155, Cancer 3°45′, in Pushya</span></code></pre></div>
-        <div role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden><div class="copyline"><code>brew install nirayana/tap/nirayana</code><button type="button" aria-label="Copy the Homebrew command">Copy</button></div><pre><code>$ nirayana fetch-data
-<span class="c"># 33 MB from NASA JPL, checked before use</span>
-
-$ nirayana positions --date 2026-12-25 --time 18:00 \
-    --ayanamsa lahiri | grep moon
-<span class="c">moon  93.749853  03°44'59&quot; Cancer  2.051496  0.00239686  15.096733</span></code></pre><p class="data-note">Runs on your machine.</p></div>
-        <div role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden><div class="copyline"><code>https://mcp.nirayana.org/mcp</code><button type="button" aria-label="Copy the MCP address">Copy</button></div><pre><code>{
-  "mcpServers": {
-    "nirayana": { "url": "https://mcp.nirayana.org/mcp" }
-  }
-}</code></pre><p class="data-note">In Claude: Connectors, +, Add custom connector. Any AI that takes an MCP address can use it. No account.</p></div>
-        </div>
       </div>
     </div>
   </section>
@@ -274,6 +250,7 @@ $ nirayana positions --date 2026-12-25 --time 18:00 \
   <div class="footer-meta">
     <span>MIT licence · v1.2.0 · Released 27 December 2026</span>
     <span>Positions from NASA JPL DE440 · ERFA under BSD-3-Clause</span>
+    <span class="footer-docs"><a href="/agents/">Agent mode</a> · <a href="/agents/index.md" type="text/markdown">Markdown</a> · <a href="/llms.txt">llms.txt</a> · <a id="validation" href="/agents/#how-accurate-is-it">Validation</a></span>
   </div>
   </div>
 </footer>
