@@ -74,6 +74,10 @@ No. Astronomical coordinates describe where the bodies were or will be under spe
 
 A date alone does not establish a precise ascendant or house layout. Planet positions can also change across a date; the Moon or another body may cross a sign or nakshatra boundary. Location and time zone matter for a timed chart. Date-only information supports a less specific description, not a fabricated birth time.
 
+## Optional reading skills
+
+The [skill collection](https://nirayana.org/skills/) contains six opt-in Markdown guides for preferred depth and question type. These are versioned starter drafts, not model instructions or personal profiles, and can be read without a script or account.
+
 ## Where are the examples and source?
 
 Nirayana originated as the calculation engine behind Astral Journey and was open-sourced for other builders; Your Sky uses that engine for sharing moments. [Project origin story](https://sidc.ai/crucible/).

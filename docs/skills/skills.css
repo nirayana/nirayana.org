@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: MIT */
+.skills { padding-block: clamp(36px,6vw,76px); }
+.skills-hero { max-width: 72ch; }
+.skills h1 { max-width: 22ch; }
+.skills-intro { font-size: clamp(18px,2.2vw,23px); line-height: 1.45; max-width: 48ch; text-wrap: pretty; }
+.skills h2 { margin-top: 32px; }
+.skills section > p,.skills section > ul { max-width: 76ch; }
+.skills section > ul { padding-inline-start: 1.2em; }
+.skills section > ul li { margin: 6px 0; }
+.skills section > ul a,.skills section > p a { color: var(--accent); text-underline-offset: 3px; }
+.skill-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.skill-card { padding:20px; background:var(--surface); border:1px solid var(--hairline); border-radius:8px; display:flex; flex-direction:column; min-width:0; }
+.skill-card h3 { font-size:21px; font-weight:600; margin:0 0 7px; letter-spacing:-.02em; line-height:1.25; }
+.skill-card p { margin:0 0 12px; color:var(--muted); line-height:1.45; }
+.skill-actions { margin-top:auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.skill-actions a,.skill-actions button { font:500 14px/1.4 var(--sans); min-height:44px; display:inline-flex; align-items:center; color:var(--accent); }
+.skill-actions a { text-decoration:underline; text-underline-offset:3px; }
+.skill-actions button { cursor:pointer; color:var(--ink); border:1px solid var(--hairline); background:var(--paper); border-radius:4px; padding:8px 12px; }
+.skill-actions button[hidden] { display:none; }
+.skill-actions button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.skill-actions button:hover { border-color:var(--accent); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:780px){.skill-grid{grid-template-columns:1fr; gap:12px}.skill-card{padding:16px}.skills h2{margin-top:26px}}

@@ -39,6 +39,9 @@ The first public library release is 1.2.0, published on 27 December 2026. The lo
 
 ## Optional
 
+- [Skills collection](https://nirayana.org/skills/): Six optional Markdown starter guides for depth and question type.
+- [Skills index Markdown](https://nirayana.org/skills/index.md): Read-only guide with links to the six standalone files.
+
 - [Human site](https://nirayana.org/): Sky demo and developer setup.
 - [Playground](https://nirayana.org/playground/): Browser-based demonstration for dates in 1900–2099.
 - [Astral Journey](https://astral.sidc.ai/): A birth-chart app using Nirayana-powered AstralEngine.
