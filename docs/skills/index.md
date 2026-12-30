@@ -2,7 +2,7 @@
 
 > Choose how much detail you want, then what you want to explore. Six small, optional skills for you and your AI.
 
-Starter guidance · v0.1 · 29 December 2026. These are Nirayana drafts, not material authored or endorsed by an astrologer. Future practitioner contributions can be reviewed, credited and versioned.
+Starter guidance · v0.2 · 30 December 2026. These are Nirayana drafts, not material authored or endorsed by an astrologer. Future practitioner contributions can be reviewed, credited and versioned.
 
 ## Choose your depth
 
@@ -13,8 +13,8 @@ Starter guidance · v0.1 · 29 December 2026. These are Nirayana drafts, not mat
 ## Choose your question
 
 - [The sky](https://nirayana.org/skills/sky.md): What is visible, where a body was, or when a celestial event occurs.
-- [A birth chart](https://nirayana.org/skills/birth-chart.md): Birth-chart facts and clearly labelled traditional interpretations.
-- [Periods & transits](https://nirayana.org/skills/periods-transits.md): Timing in traditional frameworks, without deterministic predictions.
+- [A birth chart](https://nirayana.org/skills/birth-chart.md): Birth-chart facts, Chandra Rashi and clearly labelled traditional interpretations.
+- [Periods & transits](https://nirayana.org/skills/periods-transits.md): Moon-relative Gochar, dashas and traditional timing questions without deterministic predictions.
 
 ## How to use the skills
 
