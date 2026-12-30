@@ -26,3 +26,9 @@ Astronomical results and their numerical accuracy are distinct from traditional 
 
 - [Calculation and tool reference](https://nirayana.org/agents/)
 - [Local installation and hosted MCP](https://nirayana.org/#build)
+
+## Where AI gets it wrong
+
+Good answers need more than correct positions. We are building the Astro Harness in public, with a practitioner reviewing specific answers and improving the skills. Each case will record the model's actual response, the correction, the skill version and a repeat test. We plan one filmed retrospective each year, with the reviewer's consent.
+
+Read the [evaluation notebook](https://nirayana.org/skills/evaluations.md). It contains the method and starter cases, not completed reviews or performance claims.
