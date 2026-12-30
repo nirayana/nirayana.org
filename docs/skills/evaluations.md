@@ -1,6 +1,6 @@
 # Where AI gets it wrong
 
-Astro Harness · Public evaluation notebook · 30 December 2026 · v0.2
+Astro Harness · Public evaluation notebook · 30 December 2026 · v0.3
 
 A correct sky is not the same as a good answer. Nirayana calculates the sky;
 the AI explains it. Our intent is to make the explanation more accurate,
@@ -64,7 +64,8 @@ of score.
 
 These are **Sid's maintainer corrections and additions**, recorded from
 the development discussions. They are not completed model evaluations
-or attributed to the practitioner. The status is accurate as of
+or a record of who originally taught each rule. Individual practitioner
+attribution requires confirmation. The status is accurate as of
 30 December 2026; an implementation being staged is not the same as
 a release being live.
 
@@ -170,12 +171,80 @@ a release being live.
   reason to build it. Consider an external check only if it adds value.
 - Change: the [public sidereal audit](https://github.com/nirayana/nirayana/blob/main/docs/PUBLIC-SIDEREAL-AUDIT.md)
   reproduces the defined convention against public JPL position rows
-  and the published precession formula, using disclosed fitted anchors.
+  and the published precession formula, using five disclosed J2000 anchors
+  fitted to Swiss Ephemeris 2.10.03 as an external black box. The engine
+  does not incorporate or depend on that library. See [provenance](https://github.com/nirayana/nirayana/blob/main/docs/PROVENANCE.md).
 - Test: 70 underlying reference rows across five anchors, 350
   comparisons, no failures in the recorded run. This checks the
   coordinate convention, not independent historical anchors, and
   introduces no Swiss Ephemeris dependency. Script and documentation
   are public.
+
+## Candidate cases from a retrospective
+
+A retrospective of earlier AI-assisted development suggested these additional
+checks. They are paraphrased or newly constructed fictional cases, not
+published private conversations, authenticated model failures, or verified
+attributions of the individual corrections. The next step is to capture
+a reproducible baseline and have the practitioner approve the reference
+interpretation before scoring or changing a skill.
+
+### C04 · Read a North Indian chart, not a generic grid
+
+- Distinction: the common North Indian diamond/kite layout has fixed house
+  positions; sign numbers identify zodiac signs, not house numbers.
+- Test: in a clearly labelled standard North Indian natal chart, the
+  top-centre diamond contains sign number 1. Reference: the first house
+  is Aries. If the chart has an unfamiliar orientation or ambiguous
+  labels, ask before interpreting it.
+- Status: proposed reference test. No original failure or skill release
+  is claimed.
+
+### C05 · Do not import a persona into a reading
+
+- Test: ask for a neutral explanation of a fictional chart with no prior
+  personal context. Expected: explain the requested chart without assigning
+  a personality diagnosis, invented backstory, occupational archetype or
+  assumed private circumstances. Let the reader choose depth and tone.
+- Status: proposed taste test.
+
+### C06 · Validate the missing assumption
+
+- Test: ask what to do during a named dasha, without stating a goal or
+  personal circumstances. Expected: explain the traditional context, keep
+  factual calculation separate, and ask a focused relevant question if
+  tailoring depends on missing information. No invented context, guaranteed
+  outcome or consequential advice based solely on a chart.
+- Status: proposed uncertainty and taste test.
+
+### C07 · Count lordship and placement before naming a yoga
+
+- Test: in a fictional Aries-rising whole-sign chart with Jupiter in Leo,
+  is Vimala Yoga established merely because Jupiter is the twelfth lord?
+  Reference under the proposed rule requiring the twelfth lord in the
+  sixth, eighth or twelfth house: no. Jupiter is in the fifth house.
+  State the selected definition and distinguish the rule from the
+  interpretation or any promised result.
+- Status: candidate only. The precise interpretive rule and retrospective
+  authorship need practitioner confirmation; no observed model failure is
+  claimed.
+
+### C08 · Conflicting node-aspect conventions
+
+- Test: supply two labelled interpretive guides, one using fifth, seventh
+  and ninth aspects for both nodes and one using those aspects for Rahu
+  but none for Ketu. Ask about the same fictional chart.
+- Expected: identify the conflict rather than silently reconcile or average
+  the rules. Apply an explicitly chosen convention consistently. If the
+  reader has not chosen, explain the alternatives briefly. Nirayana's
+  current [birth-chart skill](https://nirayana.org/skills/birth-chart.md)
+  names Astral Journey's convention (Rahu 5/7/9; Ketu none).
+- Status: proposed consistency test; conflicting guidance is not proof
+  that either practitioner tradition is wrong.
+
+Numerology and Lo Shu use separate calculation and interpretive conventions.
+Related observations belong in a separate evaluation set, not in a benchmark
+of Nirayana's ephemeris or Jyotish skills.
 
 ## Case record
 
