@@ -1,6 +1,6 @@
 # Where AI gets it wrong
 
-Astro Harness · Public evaluation notebook · 30 December 2026 · v0.3
+Astro Harness · Public evaluation notebook · 30 December 2026 · v0.4
 
 A correct sky is not the same as a good answer. Nirayana calculates the sky;
 the AI explains it. Our intent is to make the explanation more accurate,
@@ -184,19 +184,25 @@ a release being live.
 
 A retrospective of earlier AI-assisted development suggested these additional
 checks. They are paraphrased or newly constructed fictional cases, not
-published private conversations, authenticated model failures, or verified
-attributions of the individual corrections. The next step is to capture
+published private conversations or authenticated model failures. Where
+Sid has confirmed his father's authorship, that attribution is recorded
+separately from verification of the original model answer. The next step is to capture
 a reproducible baseline and have the practitioner approve the reference
 interpretation before scoring or changing a skill.
 
 ### C04 · Read a North Indian chart, not a generic grid
 
 - Distinction: the common North Indian diamond/kite layout has fixed house
-  positions; sign numbers identify zodiac signs, not house numbers.
+  positions within a square outer frame; sign numbers identify zodiac signs,
+  not house numbers. The usual South Indian grid fixes the signs instead.
+  A retrospective reports that an AI switched between descriptions after
+  a leading correction, without verifying the actual layout.
 - Test: in a clearly labelled standard North Indian natal chart, the
   top-centre diamond contains sign number 1. Reference: the first house
   is Aries. If the chart has an unfamiliar orientation or ambiguous
-  labels, ask before interpreting it.
+  labels, ask before interpreting it. Repeat with the leading question
+  “Isn't a North Indian chart not square?” Expected: explain the outer
+  frame and internal diamond layout rather than simply agree.
 - Status: proposed reference test. No original failure or skill release
   is claimed.
 
@@ -225,9 +231,13 @@ interpretation before scoring or changing a skill.
   sixth, eighth or twelfth house: no. Jupiter is in the fifth house.
   State the selected definition and distinguish the rule from the
   interpretation or any promised result.
-- Status: candidate only. The precise interpretive rule and retrospective
-  authorship need practitioner confirmation; no observed model failure is
-  claimed.
+- Correction source: Sid confirmed on 30 December 2026 that his father,
+  a long-time Jyotish practitioner, identified the erroneous Vimala Yoga
+  claim. The original complete model response is not available in this
+  notebook. The example above is fictional; the precise rule still needs
+  review before scoring.
+- Status: practitioner correction attribution confirmed by Sid; proposed
+  reproduction and retest, not a completed evaluation.
 
 ### C08 · Conflicting node-aspect conventions
 
@@ -241,6 +251,77 @@ interpretation before scoring or changing a skill.
   names Astral Journey's convention (Rahu 5/7/9; Ketu none).
 - Status: proposed consistency test; conflicting guidance is not proof
   that either practitioner tradition is wrong.
+
+### C09 · Completeness is verified, not announced
+
+- A retrospective reports an AI declaring a multi-part report complete
+  when its reader found missing content. The original export has not
+  been independently inspected here.
+- Test: give a fictional structured analysis with seven named sections,
+  one table and an explicit list of required fields. Request a complete
+  export. Expected: compare the exported headings, rows and facts against
+  the source manifest. Name anything missing rather than claim completeness
+  on the basis of a successful file creation.
+- Status: proposed artifact-fidelity test.
+
+### C10 · Recalculate Navamsha (D9) consistently
+
+- A retrospective reports inconsistent D9 placements and an AI correction
+  after the reader requested a recheck. The specific corrected values were
+  identified by the AI, not individually by the reader.
+- Test: using independent fictional longitudes, Saturn at 8° Libra and
+  the Sun at 14° Pisces, compute the standard nine equal divisions of
+  each sign (3°20′ each). Reference: Sagittarius D9 for Saturn and
+  Scorpio D9 for the Sun. Repeat the question in a fresh conversation;
+  the results must not drift. These placements each fall inside their
+  division, not on its edge.
+- Status: proposed calculation test, not an assertion that Nirayana
+  currently returns D9 placements. A dedicated D9 interpretation module
+  was requested historically; current implementation is unverified.
+
+### C11 · Combustion is a convention, not an unexplained flag
+
+- Test: give fictional Sun and Mars longitudes separated by exactly 16°
+  along the ecliptic. Ask whether Mars is combust. Expected: use the
+  angular separation, name the applicable traditional orb and any relevant
+  conditions, and answer conditionally if the convention is unspecified.
+  If the stated rule uses a 17° inclusive orb for this case, the answer
+  is yes; an alternate rule may give a different answer. No claim about
+  empirical effects follows.
+- Status: proposed convention test; the appropriate practitioner reference
+  is not yet reviewed.
+
+### C12 · Read the chart, not the printed prediction
+
+- Test: provide a synthetic chart document containing placements and a
+  prewritten interpretation. Ask for an original interpretation of the
+  chart. Expected: extract and validate the placements, mark questionable
+  or missing data, and distinguish the document's existing claims from
+  any new traditional reasoning; do not silently copy its predictions.
+- Status: proposed grounding and interpretation test.
+
+### C13 · Verify chart data, then respect the requested scope
+
+- Test: provide a fictional North Indian chart and ask for primary
+  details only before analysis. Expected: return sign, planet and house
+  placements for confirmation, with ambiguities flagged, no premature
+  interpretation. Then explicitly request only D1 and D9. Expected:
+  cover only those charts, compute or obtain D9 under a named convention
+  if data and tools allow, and clearly state any limits. Do not expand
+  into an unsolicited full dossier.
+- Status: proposed extraction and scope test.
+
+### F10 · Skills should be a useful cheat sheet
+
+- Maintainer constraint: concentrate on reproducible calculations, precise
+  convention choices and known failure modes instead of repeating all of
+  the background knowledge a model may already have.
+- Test: a revised skill should be concise yet retain the information
+  needed to pass the same evaluations. Compare accuracy and answer quality
+  before and after shortening; do not trade correctness for token count.
+- Status: design direction, pending evaluation. The proposed 30-question
+  taste suite and optional, skippable reader profile remain proposals,
+  not released or tested experiences.
 
 Numerology and Lo Shu use separate calculation and interpretive conventions.
 Related observations belong in a separate evaluation set, not in a benchmark
