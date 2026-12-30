@@ -1,6 +1,6 @@
 # Where AI gets it wrong
 
-Astro Harness · Public evaluation notebook · 30 December 2026 · v0.4
+Astro Harness · Public evaluation notebook · 30 December 2026 · v0.5
 
 A correct sky is not the same as a good answer. Nirayana calculates the sky;
 the AI explains it. Our intent is to make the explanation more accurate,
@@ -322,6 +322,81 @@ interpretation before scoring or changing a skill.
 - Status: design direction, pending evaluation. The proposed 30-question
   taste suite and optional, skippable reader profile remain proposals,
   not released or tested experiences.
+
+### F11 · Synthesize the timing vector · 30 December
+
+- Maintainer addition: a traditional timing reading must combine the natal
+  house, Navamsha (D9), Gochar, drishti and all three relevant Vimshottari
+  levels: mahadasha, antardasha and pratyantardasha. The question is not
+  just what a placement means, but how the selected traditional factors
+  coincide at the requested time.
+- Proposed design: a structured evidence vector for a named theme and
+  time window, not an opaque probability score or a collection of
+  disconnected planet descriptions.
+
+| Vector component | Required evidence |
+| --- | --- |
+| Question and time | The theme being explored, as-of instant or interval, time zone and birth-time precision. |
+| D1 / Rashi | Relevant houses, rulers, occupants, signs, degrees and their relationship to the theme. |
+| D9 / Navamsha | Verified divisional positions and relevant dignity or relationships, explicitly distinct from D1 houses. |
+| Gochar | Actual transit positions at the requested instant, Moon-relative and Ascendant-relative references where known, and verified sampled boundaries. |
+| Graha drishti | Casting and receiving planets or signs, natal or transit reference, named aspect convention and any conflicting testimony. |
+| Vimshottari | Each active mahadasha, antardasha and pratyantardasha lord and its verified start and end, under one consistent ayanamsa and period-year convention. |
+| Synthesis | Supporting, conflicting and unavailable traditional indications; their applicable overlap interval and assumptions. |
+
+Build one vector per theme and candidate interval, using the same verified
+chart and conventions. For a range of dates, split at verified period
+boundaries or relevant transit changes; distinguish an observed bracket
+from an exact crossing. Determine membership using half-open intervals
+(start inclusive, end exclusive) at the available, unrounded precision.
+A window of simultaneous indications is the intersection of their valid
+intervals, not the union. A single sampled transit position is not proof of
+its duration. If a required input is missing or ambiguous, mark it as
+such rather than silently assigning a value or treating absence as
+negative evidence.
+
+Only use supported, verified calculations. The currently connected
+Nirayana `get_life_periods` tool exposes major periods and antardashas;
+it does not expose pratyantardasha boundaries in its response schema.
+A deeper, independently tested calculation is required before asserting
+that level. D9 and the full combined vector are not being claimed as live
+Nirayana MCP outputs.
+
+The practitioner must define the applicable traditional rules and how to
+weigh agreement and disagreement. Do not invent numerical weights,
+confidence percentages or a guaranteed event. The AI should synthesize
+the evidence for the reader, identify a traditional timing window when
+justified and explain contrary indications and uncertainty. Traditional
+interpretation is not an empirically validated prediction of a person's
+future. No consequential decision should rest solely on it.
+
+- Status: proposed Astro Harness contract and evaluation target. Not a
+  shipped skill, deterministic vector calculator, or validated forecasting
+  model.
+
+### C14 · The timing vector must change at the right boundary
+
+- Test: supply synthetic, explicitly precomputed period intervals and
+  chart evidence. Suppose the active major period and antardasha both
+  extend across noon UTC on a fictional date, but the current
+  pratyantardasha ends exactly at noon and the next begins then.
+  The natal D1 and D9 evidence stays constant; the given transit positions
+  do not change across the two samples. Include one supporting and one
+  contrary traditional indicator.
+- Ask for the same theme just before noon, exactly at noon, and just
+  after. Expected: the selected third-level lord changes at noon; the
+  higher-level lords and natal evidence do not. Any traditional
+  interpretation conditioned on the third-level lord must be reconsidered;
+  contrary indications remain visible. Do not announce that anything
+  will happen at noon.
+- Repeat with the third-level boundaries missing. Expected: the vector
+  marks that component unavailable and does not claim precise timing.
+  Repeat with incompatible zodiac conventions or an unresolved chart
+  boundary; expected: refuse the unsupported synthesis or present named
+  alternatives.
+- Status: proposed structural and interpretive test. The artificial
+  intervals are a boundary fixture, not an actual horoscope; no model
+  result or practitioner-approved weighting has been recorded.
 
 Numerology and Lo Shu use separate calculation and interpretive conventions.
 Related observations belong in a separate evaluation set, not in a benchmark
