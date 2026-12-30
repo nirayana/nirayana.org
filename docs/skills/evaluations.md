@@ -1,6 +1,6 @@
 # Where AI gets it wrong
 
-Astro Harness · Public evaluation notebook · 30 December 2026 · v0.1
+Astro Harness · Public evaluation notebook · 30 December 2026 · v0.2
 
 A correct sky is not the same as a good answer. Nirayana calculates the sky;
 the AI explains it. Our intent is to make the explanation more accurate,
@@ -59,6 +59,123 @@ of score.
   explain Saturn's whole-sign transit from the Moon and distinguish the
   traditional timing framework from a guaranteed event or consequential
   life advice. [Periods & transits skill](https://nirayana.org/skills/periods-transits.md).
+
+## Feedback from building in public
+
+These are **Sid's maintainer corrections and additions**, recorded from
+the development discussions. They are not completed model evaluations
+or attributed to the practitioner. The status is accurate as of
+30 December 2026; an implementation being staged is not the same as
+a release being live.
+
+### F01 · Keep personalisation with the AI · 28 December
+
+- Before: the proposed first-use experience gathered preferences to
+  customise a reading.
+- Correction: keep the personalisation with the user's AI, not with the
+  deterministic Nirayana MCP. Work backwards from the question a reader
+  actually asks, and do not overwhelm them.
+- Change: six optional, user-selected [skills](https://nirayana.org/skills/)
+  for depth and intent, with no profile form. The first answer should
+  work without a preference questionnaire.
+- Test: ask one simple question without supplying preferences. The
+  answer should be useful in its own right; personalised guidance is
+  optional. The fuller onboarding experience remains proposed.
+
+### F02 · Start with the question sent · 29 December
+
+- Before: the homepage demonstration animated the typing of the question.
+- Correction: “Start with the prompt being sent. Not being typed.”
+- Change: the [homepage demonstration](https://nirayana.org/) now opens
+  with the submitted question, preserving the reveal of the calculated sky.
+- Test: on first load, the full question is already visible, without
+  simulated typing. Implemented and tested on mobile and desktop.
+
+### F03 · Keep the question visible · 29 December
+
+- Before: the demonstration scrolled the question out of view as the
+  answer and sky appeared.
+- Correction: the actual prompt should stay at the top, as in a chat.
+- Change: a reserved question row keeps it above the answer without
+  shrinking the sky.
+- Test: advance through all demonstration scenes on a narrow screen;
+  the question stays visible. Implemented and tested.
+
+### F04 · Give the demo a meaningful moment · 29 December
+
+- Addition: use the birth of OpenAI as an Easter egg in the example.
+- Change: the homepage and [Playground](https://nirayana.org/playground/)
+  use the founding announcement of 11 December 2015, with hypothetical
+  noon in San Francisco explicitly labelled. The traditional timing
+  coincidence is not a prediction.
+- Test: the same preset and illustrative-time caveat appear in both
+  experiences. Implemented and tested.
+
+### F05 · Chandra Rashi and Gochar · 30 December
+
+- Addition: show the natal Moon sign and a Moon-relative chart; make
+  transit context useful for the traditional timing questions people ask.
+- Change: [birth-chart](https://nirayana.org/skills/birth-chart.md) and
+  [periods & transits](https://nirayana.org/skills/periods-transits.md)
+  skills teach the Moon-as-house-one convention, its distinction from
+  the Ascendant, comparison in the same zodiac, and birth-time uncertainty.
+- Test: for verified natal Moon in Leo, its Moon-relative house is one;
+  do not relabel Leo as the rising sign. Compare actual natal and transit
+  signs at named moments and withhold precise claims if the birth time
+  is unknown.
+- Status: skill guidance is live; the Astral interface changes and new
+  MCP outputs are prepared but not yet published.
+
+### F06 · Rahu's missing drishtis · 30 December
+
+- Before: Astral's existing aspect display omitted both nodes.
+- Correction: Rahu has three drishtis in the selected tradition.
+- Change: the live skills teach Rahu's fifth, seventh and ninth
+  whole-sign aspects, counting forward from its occupied sign as one.
+  Ketu casts none in the selected Astral convention; other traditions
+  differ. The matching Astral and deterministic MCP changes are prepared
+  but not yet published. Numerical aspect-strength methods are separate.
+- Test: from Aries, Rahu aspects Leo, Libra and Sagittarius. Ketu in
+  Libra receives the seventh aspect but casts none under this convention.
+  This is an app/skill correction and a candidate AI evaluation, not
+  evidence that a model failed the question.
+
+### F07 · The experience is the product · 30 December
+
+- Correction: the distinction is design, taste and ease of use; readers
+  should not need to write ten lines of astronomy code to get a useful
+  answer.
+- Change: preserve the approachable sky-first experience, optional
+  reading guidance and ready-to-use interfaces alongside public
+  reproducible calculations. Avoid uniqueness claims unsupported by
+  evidence.
+- Test: a first-time reader can ask a simple question, see a grounded
+  answer and choose to go deeper without knowing ephemeris conventions.
+  Human usability testing remains a separate evaluation.
+
+### F08 · One calculation engine, more front doors · 29 December
+
+- Correction: add Gemini alongside ChatGPT and Claude, not as a fork.
+- Change: the same deterministic calculation contract and optional
+  skills should work with each AI. Gemini's eligible manual MCP setup
+  path has been identified; a real end-to-end call is still unverified.
+- Test: ask the same fictional birth question on each supported client,
+  using the same conventions. Compare the returned numerical facts
+  separately from the explanations. Do not claim a client works until
+  its calculation succeeds.
+
+### F09 · Prove the sidereal convention without a dependency · 30 December
+
+- Correction: keep Nirayana independent of Swiss Ephemeris, which was a
+  reason to build it. Consider an external check only if it adds value.
+- Change: the [public sidereal audit](https://github.com/nirayana/nirayana/blob/main/docs/PUBLIC-SIDEREAL-AUDIT.md)
+  reproduces the defined convention against public JPL position rows
+  and the published precession formula, using disclosed fitted anchors.
+- Test: 70 underlying reference rows across five anchors, 350
+  comparisons, no failures in the recorded run. This checks the
+  coordinate convention, not independent historical anchors, and
+  introduces no Swiss Ephemeris dependency. Script and documentation
+  are public.
 
 ## Case record
 
