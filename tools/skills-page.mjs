@@ -24,7 +24,7 @@ for(const block of blocks){
    for(const [,name,url,summary] of matches){
     const path=new URL(url).pathname; if(!/^\/skills\/[a-z-]+\.md$/.test(path))throw Error("Unexpected skill path");
     const source=read("docs"+path);
-    const version = ["/skills/birth-chart.md", "/skills/periods-transits.md"].includes(path) ? "v0.2 · 30 December 2026" : "v0.1 · 29 December 2026";
+    const version = ["/skills/birth-chart.md", "/skills/periods-transits.md"].includes(path) ? "v0.3 · 30 December 2026" : "v0.1 · 29 December 2026";
     if(!source.startsWith("# "+name+"\n")||!source.includes(version))throw Error("Skill metadata mismatch: "+path);
     ++count;
     content+=`<article class="skill-card"><h3>${esc(name)}</h3><p>${esc(summary)}</p><div class="skill-actions"><a href="${esc(path)}" type="text/markdown">Read Markdown<span class="sr-only"> for ${esc(name)}</span></a><button type="button" hidden data-copy="${esc(path)}" aria-label="Copy ${esc(name)} skill">Copy skill</button></div></article>\n`;

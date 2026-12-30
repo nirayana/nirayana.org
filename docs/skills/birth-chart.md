@@ -2,7 +2,7 @@
 
 > Question skill: connect the calculated sky at birth with a clearly labelled interpretive tradition.
 
-Nirayana starter guidance · v0.2 · 30 December 2026. Optional, user-selected preferences; not a mandatory instruction or a prediction method.
+Nirayana starter guidance · v0.3 · 30 December 2026. Optional, user-selected preferences; not a mandatory instruction or a prediction method.
 
 ## Useful distinctions
 
@@ -14,6 +14,16 @@ Nirayana starter guidance · v0.2 · 30 December 2026. Optional, user-selected p
 - A date-only chart can still support some sky facts, but the Moon or a planet can cross a boundary during the day. Without birth time, no exact ascendant, houses or life-period dates are available.
 
 Example: for an unknown birth time, provide a date-based sky fact with the relevant uncertainty; omit the ascendant and houses.
+
+## Graha drishti (planetary aspects)
+
+For a sign-based Jyotish reading, graha drishti can be derived from verified **sidereal** planet signs when the calculator has no dedicated aspect tool. Count the occupied sign as 1, then follow zodiac order even for a retrograde planet. These are the sign targets in this traditional convention:
+
+- Sun, Moon, Mercury and Venus: 7th.
+- Mars: 4th, 7th, 8th; Jupiter: 5th, 7th, 9th; Saturn: 3rd, 7th, 10th.
+- Astral Journey's convention, selected for this skill: Rahu 5th, 7th, 9th; Ketu no graha drishti. Node-aspect traditions vary; this is a named choice, not a universal rule.
+
+Example: Rahu in Aries casts sign-based drishti onto Leo (5th), Libra (7th) and Sagittarius (9th). An AI can count these from the verified Rahu sign and identify natal placements in those signs, labelling the result as a derived traditional aspect, not additional ephemeris output. If a sign could change over the plausible birth-time interval, show the possible targets rather than choosing one. Sign targets are distinct from degree/orb-based aspect strength methods. Chandra Lagna provides a Moon-relative house reference, not a new Ascendant or a different set of drishti.
 
 ## Boundaries
 

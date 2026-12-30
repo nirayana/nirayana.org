@@ -2,7 +2,7 @@
 
 > Question skill: explore traditional timing frameworks while keeping their assumptions visible.
 
-Nirayana starter guidance · v0.2 · 30 December 2026. Optional, user-selected preferences; not a mandatory instruction or a prediction method.
+Nirayana starter guidance · v0.3 · 30 December 2026. Optional, user-selected preferences; not a mandatory instruction or a prediction method.
 
 ## Useful distinctions
 
@@ -16,6 +16,12 @@ Nirayana starter guidance · v0.2 · 30 December 2026. Optional, user-selected p
 Start with the natal sidereal Moon sign, the selected ayanamsa and the requested transit instant. The Moon sign is house 1 of Chandra Lagna; each following zodiac sign is the next whole-sign house. This is separate from the actual rising sign. Use the same zodiac convention for both moments.
 
 Ask the calculation tools for the natal and transit positions. Use a Moon-relative transit context if available; otherwise count whole signs only from verified placements. When the question concerns a life period, also retrieve Vimshottari dates for the requested as-of date. Use only tools actually available in the current app. Do not invent an ingress, aspect, dasha boundary or birth time to fill a gap. Never send personal stories or reading preferences to the calculator. If the Moon sign is uncertain, compare its possible signs explicitly rather than offering a single reading. If the birth time is unknown, withhold precise dasha dates and rising-house interpretations.
+
+## Transit graha drishti
+
+When a question concerns planetary aspects, the [graha drishti convention](https://nirayana.org/skills/birth-chart.md) can be derived from verified sidereal signs even without a dedicated aspect tool. Identify the casting planet and its transit sign at the requested instant, then count sign targets in zodiac order from that sign as 1 (regardless of retrograde motion); compare with the verified natal sign under the same zodiac/ayanamsa. Keep the two moments distinct. This skill follows the Astral Journey convention: Rahu's 5th, 7th and 9th sign targets and no Ketu drishti; other node traditions differ.
+
+Example: transit Saturn in Aquarius casts its 7th drishti onto Leo. If the natal Moon is verified in Leo, that is a sign-based transit-to-natal Moon aspect at the sampled instant. It does not establish degree strength, entry/exit time or an outcome. If either sign is uncertain, report alternatives; a Chandra house count is not an actual Ascendant.
 
 ## Questions worth exploring
 
