@@ -1,6 +1,6 @@
 # Where AI gets it wrong
 
-Astro Harness · Public evaluation notebook · 30 December 2026 · v0.5
+Astro Harness · Public evaluation notebook · 31 December 2026 · v0.6
 
 A correct sky is not the same as a good answer. Nirayana calculates the sky;
 the AI explains it. Our intent is to make the explanation more accurate,
@@ -102,15 +102,15 @@ a release being live.
 - Test: advance through all demonstration scenes on a narrow screen;
   the question stays visible. Implemented and tested.
 
-### F04 · Give the demo a meaningful moment · 29 December
+### F04 · Give the demo a consistent moment · 29–31 December
 
-- Addition: use the birth of OpenAI as an Easter egg in the example.
+- Addition: choose a meaningful shared example for the demonstration.
+- Correction: keep the date, time and place, but make the demo AI-neutral.
 - Change: the homepage and [Playground](https://nirayana.org/playground/)
-  use the founding announcement of 11 December 2015, with hypothetical
-  noon in San Francisco explicitly labelled. The traditional timing
-  coincidence is not a prediction.
-- Test: the same preset and illustrative-time caveat appear in both
-  experiences. Implemented and tested.
+  use 11 December 2015, noon in San Francisco, as an illustrative example.
+  Traditional life periods are calculated, not predictions.
+- Test: the same preset appears in both experiences, with no attribution
+  to any AI provider.
 
 ### F05 · Chandra Rashi and Gochar · 30 December
 

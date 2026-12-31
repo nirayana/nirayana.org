@@ -22,12 +22,12 @@ for (const button of document.querySelectorAll(".copyline button")) {
 const demo = document.getElementById("demo");
 if (demo) {
   const SCENES = [
-    { view: "wheel", ask: "Where was the Moon when OpenAI was born? 11 Dec 2015, noon, San Francisco.",
-      reply: "A new Moon, just into Sagittarius at our illustrative noon. A rather fitting sky for a new idea. Want to see what was overhead?" },
+    { view: "wheel", ask: "Where was the Moon on 11 Dec 2015, at noon in San Francisco?",
+      reply: "A new Moon, just into Sagittarius at noon. So close to the Sun that it was almost invisible. Want to see what was overhead?" },
     { view: "sky", ask: "Yes. What was above San Francisco?",
       reply: "The seven classical planets were above the horizon, though daylight hid most of them. The Moon was close to the Sun. What about the traditional life periods?" },
     { view: "life", ask: "And the traditional life periods?",
-      reply: "In this illustrative chart, the Venus period starts 25 November 2022, five days before ChatGPT launched. A lovely coincidence, not a prediction." },
+      reply: "In this illustrative chart, the traditional Venus period starts 25 November 2022 and runs for 20 years. These are calculated periods, not predictions." },
   ];
   const TOOL = 350, DRAW = 850, SPEAK = 1500, WORD = 75, STAY = 5200;
   for (const scene of SCENES) {

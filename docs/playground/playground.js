@@ -190,7 +190,7 @@ for (const field of [date, time]) field.addEventListener("change", useFields);
 $("ask-form").addEventListener("submit", (event) => { event.preventDefault(); useFields(); });
 async function start() {
   while (!data.index) await new Promise((resolve) => setTimeout(resolve, 40));
-  if (location.hash === "#example") { // The illustrative noon sky for OpenAI’s announcement on the front page.
+  if (location.hash === "#example") { // The illustrative noon sky on the front page.
     place = EXAMPLE_PLACE;
     city.value = place.name;
     date.value = "2015-12-11";
