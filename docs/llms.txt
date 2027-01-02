@@ -2,7 +2,7 @@
 
 > Nirayana is an open-source MIT-licensed sidereal and tropical ephemeris for Swift, Python, TypeScript and CLI. It calculates astronomical positions from NASA JPL DE440 data, with an optional hosted MCP endpoint for compatible AI clients.
 
-The first public library release is 1.2.0, published on 27 December 2026. The local libraries require a separate JPL kernel for planetary calculations. The published JPL Horizons comparison measured a maximum planet and Moon longitude difference of 0.023 arcseconds (665 rows); this is not a universal error bound. The public release gate covers 10 files and 2,807 rows. Astronomical accuracy is distinct from traditional astrological interpretation.
+The first public library release was 1.2.0, published on 27 December 2026. The current release is 1.2.1, published on 2 January 2027 (UTC). The local libraries require a separate JPL kernel for planetary calculations. The published JPL Horizons comparison measured a maximum planet and Moon longitude difference of 0.023 arcseconds (665 rows); this is not a universal error bound. The public release gate covers 10 files and 2,807 rows. Astronomical accuracy is distinct from traditional astrological interpretation.
 
 ## Project reference
 
@@ -10,13 +10,13 @@ The first public library release is 1.2.0, published on 27 December 2026. The lo
 - [Raw Markdown](https://nirayana.org/agents/index.md): The authored reference, without page navigation or interactive elements.
 - [Full plain text](https://nirayana.org/llms-full.txt): The same Markdown reference served as plain text.
 - [Open-source repository](https://github.com/nirayana/nirayana): Source code, current technical docs and issues.
-- [Release 1.2.0 install documentation](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install): Versioned installation examples and kernel setup.
+- [Release 1.2.1 install documentation](https://github.com/nirayana/nirayana/blob/1.2.1/README.md#install): Versioned installation examples and kernel setup.
 
 ## Package registries
 
 - [Swift Package Index](https://swiftpackageindex.com/nirayana/nirayana): SwiftPM package.
-- [PyPI](https://pypi.org/project/nirayana/1.2.0/): Python release 1.2.0.
-- [npm](https://www.npmjs.com/package/nirayana): TypeScript package, `npm install nirayana@1.2.0`.
+- [PyPI](https://pypi.org/project/nirayana/1.2.1/): Python release 1.2.1.
+- [npm](https://www.npmjs.com/package/nirayana): TypeScript package, `npm install nirayana@1.2.1`.
 - [Homebrew tap](https://github.com/nirayana/homebrew-tap): Terminal CLI, `brew install nirayana/tap/nirayana`.
 
 ## Sources and limitations
@@ -27,7 +27,7 @@ The first public library release is 1.2.0, published on 27 December 2026. The lo
 - [Accuracy](https://github.com/nirayana/nirayana/blob/main/docs/ACCURACY.md): Reported comparisons and their scope.
 - [Release gate](https://github.com/nirayana/nirayana/blob/main/docs/RELEASE-GATE.md): Public reproducibility and manifest.
 - [Kernels](https://github.com/nirayana/nirayana/blob/main/docs/KERNELS.md): External JPL data coverage and download.
-- [Licence](https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE): MIT code licence, with separate third-party notices.
+- [Licence](https://github.com/nirayana/nirayana/blob/1.2.1/LICENSE): MIT code licence, with separate third-party notices.
 
 ## Use Nirayana from an AI
 

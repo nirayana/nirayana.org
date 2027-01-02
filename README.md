@@ -49,6 +49,6 @@ node tools/agent-reference.mjs --check
 
 ## Published
 
-Nirayana 1.2.0 launched on 27 December 2026. The full website is published from `main` immediately; no countdown or scheduled opening is needed. The historical data-generator pin above is not the public installation version. The current library installation is [v1.2.0](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install) for Swift, Python and TypeScript.
+Nirayana 1.2.0 launched on 27 December 2026. The full website is published from `main` immediately; no countdown or scheduled opening is needed. The historical data-generator pin above is not the public installation version. The current library installation is [v1.2.1](https://github.com/nirayana/nirayana/blob/1.2.1/README.md#install) for Swift, Python and TypeScript.
 
 MIT licence. City data is CC BY 4.0, from GeoNames. ERFA routines are BSD-3-Clause.

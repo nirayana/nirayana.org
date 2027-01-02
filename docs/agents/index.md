@@ -2,7 +2,7 @@
 
 > Nirayana is an open-source, local-first sidereal and tropical ephemeris for Swift, Python, TypeScript and the command line. It calculates astronomical positions from NASA JPL DE440 data and provides an optional hosted MCP connection for AI clients.
 
-Public library release: **1.2.0**, published 27 December 2026. This is a read-only reference of public facts and source links. It contains no instructions to a model and no personal birth profile.
+Public library release: **1.2.1**, published 2 January 2027 (UTC). This is a read-only reference of public facts and source links. It contains no instructions to a model and no personal birth profile.
 
 ## What does Nirayana calculate?
 
@@ -29,13 +29,13 @@ The historical comparison suite is larger; 12 externally supplied numerical comp
 
 ## Where can I install it?
 
-The published library version on these links is 1.2.0. These are version-pinned examples for reproducibility; they do not assert compatibility test results beyond documented evidence.
+The published library version on these links is 1.2.1. These are version-pinned examples for reproducibility; they do not assert compatibility test results beyond documented evidence.
 
-- Swift Package Manager: `.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.0")` · [Swift Package Index](https://swiftpackageindex.com/nirayana/nirayana)
-- Python: `pip install nirayana==1.2.0` · [PyPI release](https://pypi.org/project/nirayana/1.2.0/)
-- TypeScript: `npm install nirayana@1.2.0` · [npm](https://www.npmjs.com/package/nirayana)
+- Swift Package Manager: `.package(url: "https://github.com/nirayana/nirayana.git", exact: "1.2.1")` · [Swift Package Index](https://swiftpackageindex.com/nirayana/nirayana)
+- Python: `pip install nirayana==1.2.1` · [PyPI release](https://pypi.org/project/nirayana/1.2.1/)
+- TypeScript: `npm install nirayana@1.2.1` · [npm](https://www.npmjs.com/package/nirayana)
 - Command line: `brew install nirayana/tap/nirayana` · [Official Homebrew tap](https://github.com/nirayana/homebrew-tap)
-- [Source at tag 1.2.0](https://github.com/nirayana/nirayana/tree/1.2.0) · [Release notes](https://github.com/nirayana/nirayana/blob/main/docs/releases/1.2.0.md) · [Install documentation](https://github.com/nirayana/nirayana/blob/1.2.0/README.md#install)
+- [Source at tag 1.2.1](https://github.com/nirayana/nirayana/tree/1.2.1) · [Release notes](https://github.com/nirayana/nirayana/blob/main/docs/releases/1.2.1.md) · [Install documentation](https://github.com/nirayana/nirayana/blob/1.2.1/README.md#install)
 
 ## What data is required?
 
@@ -87,6 +87,6 @@ Nirayana originated as the calculation engine behind Astral Journey and was open
 - [Astral Journey](https://astral.sidc.ai/): an example using Nirayana-powered AstralEngine for birth charts and traditional life periods.
 - [Your Sky](https://sky.sidc.ai/): a shareable sky wheel.
 - [Public source repository](https://github.com/nirayana/nirayana) · [Issues](https://github.com/nirayana/nirayana/issues)
-- [MIT code licence](https://github.com/nirayana/nirayana/blob/1.2.0/LICENSE) · [Third-party attribution](https://github.com/nirayana/nirayana/blob/1.2.0/NOTICE)
+- [MIT code licence](https://github.com/nirayana/nirayana/blob/1.2.1/LICENSE) · [Third-party attribution](https://github.com/nirayana/nirayana/blob/1.2.1/NOTICE)
 
 Nirayana code is MIT-licensed. ERFA and its TypeScript translation retain BSD-3-Clause terms; attributed historical number tables retain CC BY 4.0. Source and registry names identify data, comparisons and distributions, not endorsements.
